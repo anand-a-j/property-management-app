@@ -166,6 +166,15 @@ class _UnitListScreenState extends State<UnitListScreen> {
                               return GestureDetector(
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () {
+                                  context.push(
+                                    RouterPath.unitDetails,
+                                    extra: UnitDetailsArgs(
+                                      unit: unit.toUnit(),
+                                      community: widget.community,
+                                    ),
+                                  );
+                                },
+                                onLongPress: () {
                                   MoreOptionsBottomSheet.show(
                                     context: context,
                                     items: [

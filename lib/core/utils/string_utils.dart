@@ -21,7 +21,7 @@ class StrHelper {
   static String formatCurrency(
     num amount, {
     String currency = 'AED',
-    bool showDecimals = false,
+    bool showDecimals = true,
   }) {
     final formatter = NumberFormat.currency(
       locale: 'en_AE',

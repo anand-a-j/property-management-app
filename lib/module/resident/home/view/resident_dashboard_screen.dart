@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:naseem/core/enum/lease_status.dart';
 import 'package:naseem/core/widgets/empty_state_view.dart';
 import 'package:naseem/core/widgets/error_state_view.dart';
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
@@ -11,6 +14,7 @@ import 'package:naseem/routes/router_path.dart';
 
 import '../../../../core/bloc/cubit/app_cubit.dart';
 import '../controller/bloc/resident_details_bloc.dart';
+import '../model/resident_lease_details.dart';
 
 class ResidentDashboardScreen extends StatefulWidget {
   const ResidentDashboardScreen({super.key});
@@ -49,21 +53,28 @@ class _ResidentDashboardScreenState extends State<ResidentDashboardScreen> {
                 );
               }
               if (state is ResidentDetailsSuccess) {
-                if (state.details.isNotEmpty) {
-                  final leaseDetails = state.details.first;
+                final activeLease = state.details
+                    .cast<ResidentLeaseDetails?>()
+                    .firstWhere(
+                      (lease) => lease?.leaseStatus == LeaseStatus.active,
+                      orElse: () => null,
+                    );
+
+                if (activeLease != null) {
                   context.read<AppCubit>().setResidentLeaseContext(
-                    leaseId: leaseDetails.leaseId,
-                    unitId: leaseDetails.unitId,
-                    communityId: leaseDetails.communityId,
-                    leaseStartDate: leaseDetails.startDate,
+                    leaseId: activeLease.leaseId,
+                    unitId: activeLease.unitId,
+                    communityId: activeLease.communityId,
+                    leaseStartDate: activeLease.startDate,
                   );
+
                   return ResidentDashCard(
-                    leaseDetails: leaseDetails,
+                    leaseDetails: activeLease,
                     onTap: () {
                       context.push(
                         RouterPath.residentLeaseDetails,
                         extra: ResidentLeaseDetailsArgs(
-                          leaseDetails: leaseDetails,
+                          leaseDetails: activeLease,
                         ),
                       );
                     },

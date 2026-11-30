@@ -24,25 +24,31 @@ abstract class Payment with _$Payment {
 
     @Default(PaymentStatus.draft) PaymentStatus status,
 
-    @JsonKey(name: 'paid_date') DateTime? paidDate,
+    @JsonKey(name: 'paid_date') required DateTime? paidDate,
 
-    @JsonKey(name: 'cheque_number') String? chequeNumber,
+    @JsonKey(name: 'cheque_number') required String? chequeNumber,
 
-    @JsonKey(name: 'cheque_copy_path') String? chequeCopyPath,
+    @JsonKey(name: 'cheque_copy_path') required String? chequeCopyPath,
 
-    @JsonKey(name: 'cheque_submitted_at') DateTime? chequeSubmittedAt,
+    @JsonKey(name: 'cheque_submitted_at') required DateTime? chequeSubmittedAt,
 
-    @JsonKey(name: 'bounce_reason') String? bounceReason,
+    @JsonKey(name: 'bounce_reason') required String? bounceReason,
 
-    String? description,
+    @JsonKey(name: 'bank_name') String? bankName,
+
+    @JsonKey(name: 'cheque_amount') double? chequeAmount,
+
+    @JsonKey(name: 'cheque_date') DateTime? chequeDate,
+
+    required String? description,
 
     @JsonKey(name: 'created_at') required DateTime createdAt,
 
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
 
-    @JsonKey(name: 'deleted_at') DateTime? deletedAt,
+    @JsonKey(name: 'deleted_at') required DateTime? deletedAt,
 
-    LeasePaymentDetails? lease,
+    required LeasePaymentDetails? lease,
   }) = _Payment;
 
   factory Payment.fromJson(Map<String, dynamic> json) =>

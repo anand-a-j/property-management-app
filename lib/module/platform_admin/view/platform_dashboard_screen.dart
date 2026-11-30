@@ -15,6 +15,7 @@ import '../../auth/core/controller/bloc/auth_state.dart';
 import '../../auth/core/model/profile.dart';
 import '../controller/bloc/manager_bloc.dart';
 import '../model/manager_response.dart';
+import 'widgets/manager_card.dart';
 
 class PlatformDashboardScreen extends StatefulWidget {
   const PlatformDashboardScreen({super.key});
@@ -201,10 +202,9 @@ class _ManagerListSection extends StatelessWidget {
               itemBuilder: (context, index) {
                 final manager = managers[index];
 
-                return _ManagerCard(
-                  name: manager.name,
-                  date: _formatDate(manager.createdAt),
-                  propertiesCount: 0,
+                return ManagerCard(
+                  index: index,
+                  manager: manager,
                   isActive: manager.deletedAt == null,
                 );
               },
@@ -215,13 +215,6 @@ class _ManagerListSection extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime? date) {
-    if (date == null) return '-';
-
-    return '${date.day.toString().padLeft(2, '0')}-'
-        '${date.month.toString().padLeft(2, '0')}-'
-        '${date.year}';
-  }
 }
 
 class _DashboardLoading extends StatelessWidget {
@@ -326,65 +319,6 @@ class _EmptyManagers extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ManagerCard extends StatelessWidget {
-  final String name;
-  final String date;
-  final int propertiesCount;
-  final bool isActive;
-
-  const _ManagerCard({
-    required this.name,
-    required this.date,
-    required this.propertiesCount,
-    required this.isActive,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppConsts.pMedium),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: context.secondaryContainer.withOpacity(0.5),
-          width: 1.0,
-        ),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: AppConsts.pSide,
-            backgroundColor: context.surface.withOpacity(0.4),
-          ),
-          const SizedBox(width: AppConsts.pSmall),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: context.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: AppConsts.pMicro),
-                Text(
-                  '$date  |  Properties: $propertiesCount',
-                  style: context.bodySmall?.copyWith(
-                    color: context.secondaryContainer,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (isActive) const StatusTag(status: "Active", color: Colors.green),
-        ],
       ),
     );
   }

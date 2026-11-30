@@ -20,6 +20,7 @@ class AddLease extends LeaseEvent {
   final int numberOfCheques;
   final String? description;
   final String status;
+  final String? leaseUrl;
 
   const AddLease({
     required this.orgId,
@@ -34,6 +35,7 @@ class AddLease extends LeaseEvent {
     required this.numberOfCheques,
     this.description,
     this.status = 'draft',
+    required this.leaseUrl,
   });
 
   @override
@@ -50,6 +52,7 @@ class AddLease extends LeaseEvent {
     numberOfCheques,
     description,
     status,
+    leaseUrl,
   ];
 }
 
@@ -65,6 +68,7 @@ class UpdateLease extends LeaseEvent {
   final int? numberOfCheques;
   final String? status;
   final String? description;
+  final String? leaseUrl;
 
   const UpdateLease({
     required this.leaseId,
@@ -78,6 +82,7 @@ class UpdateLease extends LeaseEvent {
     this.numberOfCheques,
     this.status,
     this.description,
+    required this.leaseUrl,
   });
 
   @override
@@ -93,6 +98,7 @@ class UpdateLease extends LeaseEvent {
     numberOfCheques,
     status,
     description,
+    leaseUrl,
   ];
 }
 
@@ -102,8 +108,5 @@ class DeleteLease extends LeaseEvent {
   const DeleteLease(this.leaseId);
 
   @override
-  List<Object?> get props => [
-    leaseId,
-   
-  ];
+  List<Object?> get props => [leaseId];
 }

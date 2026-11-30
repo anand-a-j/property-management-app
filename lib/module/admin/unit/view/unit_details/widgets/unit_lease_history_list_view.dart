@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:naseem/core/widgets/load_more_button.dart';
 import 'package:naseem/module/admin/lease/model/lease.dart';
 
 import '../../../../../../core/core.dart';
@@ -61,62 +62,59 @@ class UnitLeaseHistoryListView extends StatelessWidget {
         return Column(
           children: [
             ...state.leases.map(
-              (lease) => Padding(
-                padding: const EdgeInsets.only(bottom: AppConsts.pMedium),
-                child: GestureDetector(
-                  onTap: () {
-                    MoreOptionsBottomSheet.show(
-                      context: context,
-                      items: [
+              (lease) => GestureDetector(
+                onTap: () {
+                  MoreOptionsBottomSheet.show(
+                    context: context,
+                    items: [
+                      MoreOptionItem(
+                        title: 'View Details',
+                        icon: Icons.visibility_outlined,
+                        onTap: () {
+                          context.push(
+                            RouterPath.leaseDetails,
+                            extra: LeaseDetailsArgs(
+                              lease: lease,
+                              unit: unit,
+                              community: community,
+                            ),
+                          );
+                        },
+                      ),
+                      if (lease.canEdit)
                         MoreOptionItem(
-                          title: 'View Details',
-                          icon: Icons.visibility_outlined,
+                          title: 'Edit Lease',
+                          icon: Icons.edit_outlined,
                           onTap: () {
                             context.push(
-                              RouterPath.leaseDetails,
-                              extra: LeaseDetailsArgs(
+                              RouterPath.addLease,
+                              extra: AddLeaseArgs(
                                 lease: lease,
                                 unit: unit,
                                 community: community,
+                                isEdit: true,
                               ),
                             );
                           },
                         ),
-                        if (lease.canEdit)
-                          MoreOptionItem(
-                            title: 'Edit Lease',
-                            icon: Icons.edit_outlined,
-                            onTap: () {
-                              context.push(
-                                RouterPath.addLease,
-                                extra: AddLeaseArgs(
-                                  lease: lease,
-                                  unit: unit,
-                                  community: community,
-                                  isEdit: true,
-                                ),
-                              );
-                            },
-                          ),
-                        if (lease.canDelete)
-                          MoreOptionItem(
-                            title: 'Delete Lease',
-                            icon: Icons.delete_outline_rounded,
-                            isDestructive: true,
-                            confirmTitle: 'Delete Lease?',
-                            confirmMessage:
-                                'Are you sure you want to delete lease ${lease.leaseNumber}?',
-                            onTap: () {
-                              context.read<LeaseBloc>().add(
-                                DeleteLease(lease.id),
-                              );
-                            },
-                          ),
-                      ],
-                    );
-                  },
-                  child: LeaseCard(lease: lease),
-                ),
+                      if (lease.canDelete)
+                        MoreOptionItem(
+                          title: 'Delete Lease',
+                          icon: Icons.delete_outline_rounded,
+                          isDestructive: true,
+                          confirmTitle: 'Delete Lease?',
+                          confirmMessage:
+                              'Are you sure you want to delete lease ${lease.leaseNumber}?',
+                          onTap: () {
+                            context.read<LeaseBloc>().add(
+                              DeleteLease(lease.id),
+                            );
+                          },
+                        ),
+                    ],
+                  );
+                },
+                child: LeaseCard(lease: lease),
               ),
             ),
 
@@ -126,11 +124,10 @@ class UnitLeaseHistoryListView extends StatelessWidget {
                 child: Center(child: CircularProgressIndicator()),
               )
             else if (state.hasMore)
-              TextButton(
-                onPressed: () {
+              LoadMoreButton(
+                onTap: () {
                   context.read<LeaseListBloc>().add(const LoadMoreLeases());
                 },
-                child: const Text('Load more leases'),
               ),
           ],
         );

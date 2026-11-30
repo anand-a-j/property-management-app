@@ -54,12 +54,21 @@ class UpdatePaymentStatusEvent extends PaymentEvent {
   final DateTime? paidDate;
   final String? bounceReason;
 
+  final String? bankName;
+  final String? chequeNumber;
+  final double? chequeAmount;
+  final DateTime? chequeDate;
+
   const UpdatePaymentStatusEvent({
     required this.paymentId,
     required this.currentStatus,
     required this.newStatus,
     this.paidDate,
     this.bounceReason,
+    required this.bankName,
+    required this.chequeNumber,
+    required this.chequeAmount,
+    required this.chequeDate,
   });
 
   @override
@@ -69,6 +78,10 @@ class UpdatePaymentStatusEvent extends PaymentEvent {
     newStatus,
     paidDate,
     bounceReason,
+    bankName,
+    chequeNumber,
+    chequeAmount,
+    chequeDate,
   ];
 }
 

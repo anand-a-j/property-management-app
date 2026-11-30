@@ -8,15 +8,11 @@ import 'package:naseem/module/admin/unit/view/unit_details/widgets/no_active_lea
 import 'package:naseem/module/admin/unit/view/unit_details/widgets/unit_lease_history_list_view.dart';
 
 import '../../../../../../core/core.dart';
-import '../../../../../../core/widgets/more_options/more_option_item.dart';
-import '../../../../../../core/widgets/more_options/more_options_sheet.dart';
-import '../../../../../../routes/args/add_lease_args.dart';
 import '../../../../../../routes/args/lease_details_args.dart'
     show LeaseDetailsArgs;
 import '../../../../../../routes/router_path.dart';
 import '../../../../community/model/community.dart';
 
-import '../../../../lease/model/lease.dart';
 import '../../../model/unit.dart';
 
 class UnitOverviewTab extends StatelessWidget {
@@ -84,72 +80,19 @@ class _ActiveLeaseBody extends StatelessWidget {
           } else {
             return GestureDetector(
               onTap: () {
-                MoreOptionsBottomSheet.show(
-                  context: context,
-                  items: [
-                    MoreOptionItem(
-                      title: 'View Details',
-                      icon: Icons.visibility_outlined,
-                      onTap: () {
-                        context.push(
-                          RouterPath.leaseDetails,
-                          extra: LeaseDetailsArgs(
-                            lease: state.lease!,
-                            unit: unit,
-                            community: community,
-                          ),
-                        );
-                      },
-                    ),
-                    if (state.lease?.canEdit ?? false)
-                      MoreOptionItem(
-                        title: 'Edit Lease',
-                        icon: Icons.edit_outlined,
-                        onTap: () {
-                          context.push(
-                            RouterPath.addLease,
-                            extra: AddLeaseArgs(
-                              lease: state.lease,
-                              unit: unit,
-                              community: community,
-                              isEdit: true,
-                            ),
-                          );
-                        },
-                      ),
-                  ],
+                context.push(
+                  RouterPath.leaseDetails,
+                  extra: LeaseDetailsArgs(
+                    lease: state.lease!,
+                    unit: unit,
+                    community: community,
+                  ),
                 );
               },
 
               child: CurrentResidentCard(lease: state.lease!),
             );
           }
-
-          // final lease = Lease(
-          //   id: 'dummy-lease-id',
-          //   leaseNumber: 'LEASE-001',
-          //   unitId: 'unit-001',
-          //   residentId: 'resident-001',
-          //   startDate: DateTime(2026, 1, 1),
-          //   endDate: DateTime(2026, 12, 31),
-          //   annualRent: 120000,
-          //   securityDeposit: 20000,
-          //   paymentFrequency: PaymentFrequency.monthly,
-          //   numberOfCheques: 12,
-          //   status: LeaseStatus.active,
-          //   description: 'Dummy active lease',
-          //   createdAt: DateTime(2026, 1, 1),
-          //   updatedAt: DateTime(2026, 1, 1),
-          //   resident: Profile(
-          //     id: 'resident-001',
-          //     name: 'Ram Kumar',
-          //     email: 'ram@example.com',
-          //     phone: '+91 98765 43210',
-          //     role: UserRole.resident,
-          //     createdAt: DateTime(2026, 1, 1),
-          //     updatedAt: DateTime(2026, 1, 1),
-          //   ),
-          // );
         }
 
         if (state is ActiveLeaseFailed) {

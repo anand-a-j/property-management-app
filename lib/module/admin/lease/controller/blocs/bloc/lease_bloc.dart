@@ -36,6 +36,7 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
       numberOfCheques: event.numberOfCheques,
       description: event.description?.trim(),
       status: event.status.trim(),
+      leaseUrl: event.leaseUrl,
     );
 
     if (response.hasData) {
@@ -63,6 +64,7 @@ class LeaseBloc extends Bloc<LeaseEvent, LeaseState> {
       numberOfCheques: event.numberOfCheques,
       status: event.status?.trim(),
       description: event.description?.trim(),
+      leaseUrl: event.leaseUrl,
     );
 
     if (response.hasData) {

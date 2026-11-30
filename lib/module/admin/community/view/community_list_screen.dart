@@ -138,9 +138,14 @@ class _CommunityListScreenState extends State<CommunityListScreen> {
                           // COMMUNITY ITEM
                           if (index < communities.length) {
                             final community = communities[index];
-
                             return GestureDetector(
                               onTap: () {
+                                context.push(
+                                  RouterPath.unitList,
+                                  extra: UnitListArgs(community: community),
+                                );
+                              },
+                              onLongPress: () {
                                 MoreOptionsBottomSheet.show(
                                   context: context,
                                   items: [

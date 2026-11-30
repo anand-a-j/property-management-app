@@ -156,6 +156,7 @@ void main() async {
         BlocProvider<ProfileBloc>(
           create: (context) => ProfileBloc(profileRepo: ProfileRepo()),
         ),
+      
       ],
       child: const MyApp(),
     ),

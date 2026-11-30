@@ -1,6 +1,3 @@
-
--- Drop existing view because CREATE OR REPLACE VIEW
--- cannot insert columns before existing columns.
 drop view if exists public.resident_list_view;
 
 create view public.resident_list_view
@@ -9,8 +6,6 @@ as
 select
     p.org_id,
     p.name as resident_name,
-
-    -- Resident creation date
     p.created_at as resident_created_at,
 
     -- Main profile information
@@ -36,24 +31,21 @@ select
         'updated_at', pd.updated_at
     ) as profile_details,
 
-    -- Resident status
+    -- Resident status based on latest lease
     case
-        when current_lease.id is not null
+        when latest_lease.id is null
+            then 'onboarding'
+
+        when latest_lease.status = 'active'
+             and current_date between latest_lease.start_date
+                                  and latest_lease.end_date
             then 'current'
 
-        when exists (
-            select 1
-            from public.leases l
-            where l.resident_id = p.id
-              and l.deleted_at is null
-              and (
-                  l.status in ('expired', 'terminated')
-                  or (
-                      l.status = 'active'
-                      and l.end_date < current_date
-                  )
-              )
-        )
+        when latest_lease.status in ('expired', 'terminated')
+             or (
+                 latest_lease.status = 'active'
+                 and latest_lease.end_date < current_date
+             )
             then 'exited'
 
         else 'onboarding'
@@ -61,22 +53,19 @@ select
 
     -- Selection mode sorting priority
     case
-        when current_lease.id is not null
+        when latest_lease.id is null
+            then 1
+
+        when latest_lease.status = 'active'
+             and current_date between latest_lease.start_date
+                                  and latest_lease.end_date
             then 3
 
-        when exists (
-            select 1
-            from public.leases l
-            where l.resident_id = p.id
-              and l.deleted_at is null
-              and (
-                  l.status in ('expired', 'terminated')
-                  or (
-                      l.status = 'active'
-                      and l.end_date < current_date
-                  )
-              )
-        )
+        when latest_lease.status in ('expired', 'terminated')
+             or (
+                 latest_lease.status = 'active'
+                 and latest_lease.end_date < current_date
+             )
             then 2
 
         else 1
@@ -92,11 +81,26 @@ select
 
 from public.profiles p
 
--- Personal details may not exist for every profile
 left join public.profile_details pd
     on pd.profile_id = p.id
 
--- Find the current valid lease
+-- Find latest lease for resident status
+left join lateral (
+    select
+        l.id,
+        l.status,
+        l.start_date,
+        l.end_date
+    from public.leases l
+    where l.resident_id = p.id
+      and l.deleted_at is null
+    order by
+        l.start_date desc,
+        l.created_at desc
+    limit 1
+) latest_lease on true
+
+-- Find current valid lease for unit/community details
 left join lateral (
     select
         l.id,
@@ -104,26 +108,20 @@ left join lateral (
         u.name as unit_name,
         c.id as community_id,
         c.name as community_name
-
     from public.leases l
-
     join public.units u
         on u.id = l.unit_id
        and u.deleted_at is null
-
     join public.communities c
         on c.id = u.community_id
        and c.deleted_at is null
-
     where l.resident_id = p.id
       and l.deleted_at is null
       and l.status = 'active'
       and current_date between l.start_date and l.end_date
-
     order by
         l.start_date desc,
         l.created_at desc
-
     limit 1
 ) current_lease on true
 

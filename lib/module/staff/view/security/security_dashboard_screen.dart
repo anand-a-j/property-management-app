@@ -8,6 +8,7 @@ import 'package:naseem/module/platform_admin/view/widgets/platform_logout_button
     show PlatformLogoutButton;
 import 'package:naseem/module/staff/view/security/tab/security_requests_tab.dart';
 import 'package:naseem/module/staff/view/security/tab/security_visitor_tab.dart';
+import 'package:naseem/routes/args/add_visitor_args.dart';
 
 import '../../../../core/core.dart';
 import '../../../../core/utils/snackbar_manager.dart';
@@ -136,7 +137,10 @@ class _SecurityDashboardScreenState extends State<SecurityDashboardScreen> {
           floatingActionButton: FloatingAddButton(
             title: 'Add Visitor',
             onTap: () async {
-              final result = await context.push<bool>('/add-visitor');
+              final result = await context.push<bool>(
+                '/add-visitor',
+                extra: AddVisitorArgs(isResident: false, isEdit: false),
+              );
 
               if (!mounted) return;
 
@@ -146,7 +150,6 @@ class _SecurityDashboardScreenState extends State<SecurityDashboardScreen> {
                   GetVisitorsEvent(
                     orgId: authentication.profile?.orgId ?? '',
                     unitId: null,
-                    
                   ),
                 );
               }

@@ -79,9 +79,16 @@ class AdminHomeNavigationBar extends StatelessWidget {
           ),
           BottomNavItemTile.build(
             context,
+            asset: Assets.maintainence,
+            label: "Repairs",
+            index: 4,
+            selectedIndex: selectedIndex,
+          ),
+          BottomNavItemTile.build(
+            context,
             asset: Assets.more,
             label: "More",
-            index: 4,
+            index: 5,
             selectedIndex: selectedIndex,
           ),
         ],
@@ -101,8 +108,8 @@ class BottomNavItemTile {
     return BottomNavigationBarItem(
       icon: SvgBuild(
         assetImage: asset,
-        height: 35,
-        width: 35,
+        height: 33,
+        width: 33,
         colorFilter: ColorFilter.mode(
           selectedIndex == index ? context.primary : context.secondaryContainer,
           BlendMode.srcIn,

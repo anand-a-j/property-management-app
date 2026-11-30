@@ -133,27 +133,42 @@ class _UnitDetailsScreenState extends State<UnitDetailsScreen>
             ),
           ],
         ),
-        floatingActionButton: FloatingAddButton(
-          title: isMaintenanceTab ? 'Add Maintenance' : 'Add Lease',
-          onTap: () {
-            if (isMaintenanceTab) {
-              context.push(
-                RouterPath.addMaintenance,
-                extra: AddMaintenanceArgs(
-                  unit: widget.unit,
-                  community: widget.community,
-                  isEdit: false,
-                ),
-              );
-            } else {
-              context.push(
-                RouterPath.addLease,
-                extra: AddLeaseArgs(
-                  unit: widget.unit,
-                  community: widget.community,
-                ),
-              );
-            }
+        floatingActionButton: BlocBuilder<ActiveLeaseBloc, ActiveLeaseState>(
+          builder: (context, state) {
+            final hasActiveLease =
+                state is ActiveLeaseSuccess && state.lease != null;
+
+            return FloatingAddButton(
+              title: isMaintenanceTab ? 'Add Maintenance' : 'Add Lease',
+              onTap: () {
+                if (isMaintenanceTab) {
+                  context.push(
+                    RouterPath.addMaintenance,
+                    extra: AddMaintenanceArgs(
+                      unit: widget.unit,
+                      community: widget.community,
+                      isEdit: false,
+                    ),
+                  );
+                  return;
+                }
+
+                if (hasActiveLease) {
+                  Snack.error(
+                    "This unit already has an active lease. Please terminate the existing lease before creating a new one.",
+                  );
+                  return;
+                }
+
+                context.push(
+                  RouterPath.addLease,
+                  extra: AddLeaseArgs(
+                    unit: widget.unit,
+                    community: widget.community,
+                  ),
+                );
+              },
+            );
           },
         ),
       ),

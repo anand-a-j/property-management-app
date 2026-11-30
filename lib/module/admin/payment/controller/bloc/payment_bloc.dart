@@ -75,6 +75,7 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
       paymentType: event.paymentType,
       chequeNumber: event.chequeNumber?.trim(),
       description: event.description?.trim(),
+      
     );
 
     if (response.hasError) {
@@ -108,6 +109,10 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
       newStatus: event.newStatus,
       paidDate: event.paidDate,
       bounceReason: event.bounceReason?.trim(),
+      bankName: event.bankName,
+      chequeAmount: event.chequeAmount,
+      chequeDate: event.chequeDate,
+      chequeNumber: event.chequeNumber,
     );
 
     if (response.hasError) {

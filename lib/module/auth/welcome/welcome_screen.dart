@@ -60,31 +60,31 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         "Live comfortably, stay connected\nManage your home,\nlease & payments with ease.",
                         style: context.titleMedium?.copyWith(
                           color: context.onPrimary,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                       const SizedBox(height: AppConsts.pMedium),
                       CustomButton(
-                        label: "Sign In",
+                        label: "Let's Begin",
 
                         onPressed: () {
                           context.push(RouterPath.signIn);
                         },
-                        color: AppColorScheme.primaryFixed,
-                      ),
-                      const SizedBox(height: AppConsts.pMedium),
-                      CustomButton(
-                        label: "Sign Up",
-
-                        onPressed: () {
-                          context.push(
-                            RouterPath.signUp,
-                            extra: {'type': SignUpType.resident},
-                          );
-                        },
                         color: context.primary,
                       ),
-                      SafeArea(child: const SizedBox(height: 15)),
+                      // const SizedBox(height: AppConsts.pMedium),
+                      // CustomButton(
+                      //   label: "Sign Up",
+
+                      //   onPressed: () {
+                      //     context.push(
+                      //       RouterPath.signUp,
+                      //       extra: {'type': SignUpType.resident},
+                      //     );
+                      //   },
+                      //   color: context.primary,
+                      // ),
+                      SafeArea(child: const SizedBox(height: 22)),
                     ],
                   ),
                 ],

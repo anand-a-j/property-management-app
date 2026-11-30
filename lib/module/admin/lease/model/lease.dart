@@ -23,6 +23,7 @@ abstract class Lease with _$Lease {
     @JsonKey(name: 'number_of_cheques') @Default(1) int numberOfCheques,
     @Default(LeaseStatus.draft) LeaseStatus status,
     String? description,
+    @JsonKey(name: 'lease_url') String? leaseUrl,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
     @JsonKey(name: 'deleted_at') DateTime? deletedAt,

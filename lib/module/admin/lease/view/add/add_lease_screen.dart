@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +15,8 @@ import '../../../../../core/utils/generate_lease_number.dart';
 import '../../../../../core/utils/input_vaildator.dart';
 import '../../../../../routes/router_path.dart';
 import '../../../../auth/core/model/profile.dart';
+import '../../../../doc_management/controller/cubit/document_cubit.dart';
+import '../../../../doc_management/view/document_picker.dart';
 import '../../../unit/model/unit.dart';
 import '../../controller/blocs/bloc/active_lease_bloc.dart';
 import '../../controller/blocs/bloc/lease_bloc.dart';
@@ -68,6 +72,8 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
   @override
   void initState() {
     super.initState();
+
+    log("lease url : ${widget.lease?.leaseUrl}");
     if (widget.isEdit && widget.lease != null) {
       final lease = widget.lease!;
 
@@ -239,6 +245,9 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
                     const SizedBox(height: AppConsts.pSide),
 
                     _descriptionField(),
+                    const SizedBox(height: AppConsts.pSide),
+
+                    DocumentPicker(existingPath: widget.lease?.leaseUrl),
 
                     const SizedBox(height: AppConsts.pLarge),
                   ],
@@ -570,9 +579,10 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
         '${date.year}';
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     FocusScope.of(context).unfocus();
 
+    // 1. Validate form.
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -582,8 +592,9 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
       return;
     }
 
+    // 2. Prepare form data.
     final leaseNumber = _leaseNumberController.text.trim();
-    final residentId = _selectedResident?.id;
+    final residentId = _selectedResident!.id;
 
     final annualRent = double.parse(_annualRentController.text.trim());
 
@@ -597,6 +608,28 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
         ? null
         : _descriptionController.text.trim();
 
+    // 3. Keep existing document path when editing.
+    String? leaseUrl = widget.isEdit ? widget.lease?.leaseUrl : null;
+
+    // 4. Upload only if a new document has been selected.
+    final documentCubit = context.read<DocumentCubit>();
+
+    if (documentCubit.hasNewFile) {
+      final document = await documentCubit.upload(folder: 'leases');
+
+      if (!mounted) return;
+
+      if (document == null) {
+        Snack.error("Document upload failed");
+        return;
+      }
+
+      leaseUrl = document.path;
+    }
+
+    if (!mounted) return;
+
+    // 5. Submit lease.
     if (widget.isEdit) {
       context.read<LeaseBloc>().add(
         UpdateLease(
@@ -611,14 +644,16 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
           numberOfCheques: numberOfCheques,
           status: widget.lease!.status.name,
           description: description,
+          leaseUrl: leaseUrl,
         ),
       );
     } else {
+      log("lease url : ${leaseUrl}");
       context.read<LeaseBloc>().add(
         AddLease(
           orgId: authentication.profile?.orgId ?? "",
           unitId: widget.unit.id ?? "",
-          residentId: residentId ?? "",
+          residentId: residentId,
           leaseNumber: leaseNumber,
           startDate: _startDate!,
           endDate: _endDate!,
@@ -628,6 +663,7 @@ class _AddLeaseScreenState extends State<AddLeaseScreen> {
           numberOfCheques: numberOfCheques,
           status: LeaseStatus.draft.name,
           description: description,
+          leaseUrl: leaseUrl,
         ),
       );
     }

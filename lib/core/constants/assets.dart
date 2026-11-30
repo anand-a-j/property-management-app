@@ -24,4 +24,6 @@ class Assets {
 
   // Naseem
   static const String backArrow = "$_newBaseUrl/back_arrow.svg";
+
+  static const String maintainence = "$_newBaseUrl/maintainence.svg";
 }

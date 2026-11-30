@@ -123,10 +123,78 @@ class PaymentCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+
+              // Cheque Details (show only when paid)
+              if (payment.status == PaymentStatus.paid &&
+                  (payment.chequeNumber?.isNotEmpty == true ||
+                      payment.bankName?.isNotEmpty == true ||
+                      payment.chequeAmount != null ||
+                      payment.chequeDate != null)) ...[
+                Divider(
+                  height: 8,
+                  color: context.secondary.withValues(alpha: 0.35),
+                ),
+
+                Text(
+                  'Cheque Details',
+                  style: context.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: context.primary,
+                  ),
+                ),
+
+                if (payment.chequeNumber?.isNotEmpty == true)
+                  _buildDetailRow(
+                    context,
+                    'Cheque Number',
+                    payment.chequeNumber!,
+                  ),
+
+                if (payment.bankName?.isNotEmpty == true)
+                  _buildDetailRow(context, 'Bank Name', payment.bankName!),
+
+                if (payment.chequeAmount != null)
+                  _buildDetailRow(
+                    context,
+                    'Cheque Amount',
+                    StrHelper.formatCurrency(payment.chequeAmount!),
+                  ),
+
+                if (payment.chequeDate != null)
+                  _buildDetailRow(
+                    context,
+                    'Cheque Date',
+                    StrHelper.formatDate(payment.chequeDate!),
+                  ),
+              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildDetailRow(BuildContext context, String label, String value) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: context.bodySmall?.copyWith(color: context.secondary),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: context.bodySmall?.copyWith(
+              color: context.secondary,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

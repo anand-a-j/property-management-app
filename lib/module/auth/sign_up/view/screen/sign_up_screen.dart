@@ -3,7 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:naseem/core/enum/sign_up_type.dart';
-import 'package:naseem/module/admin/resident/controller/bloc/resident_bloc.dart';
+import 'package:naseem/module/admin/resident/controller/bloc/resident_bloc.dart'
+    hide FetchResidents;
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
 import 'package:naseem/module/staff/controller/stafff_bloc/staff_bloc.dart';
 
@@ -11,6 +12,7 @@ import '../../../../../core/core.dart';
 import '../../../../../core/enum/user_role.dart';
 import '../../../../../core/utils/input_vaildator.dart';
 import '../../../../../core/utils/snackbar_manager.dart';
+import '../../../../admin/resident/controller/bloc/bloc/residient_list_bloc.dart';
 import '../../../../platform_admin/controller/bloc/manager_bloc.dart';
 import '../../../core/controller/bloc/auth_bloc.dart';
 import '../../../core/controller/bloc/auth_event.dart';
@@ -130,7 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         if (state is AuthSuccess) {
           if (widget.type == SignUpType.staff) {
             context.read<StaffBloc>().add(
-              FetchStaffs(orgId: authentication.profile?.orgId ?? '',  ),
+              FetchStaffs(orgId: authentication.profile?.orgId ?? ''),
             );
 
             Snack.success('Success');
@@ -142,8 +144,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
             Navigator.pop(context);
           } else if (widget.type == SignUpType.resident) {
             Snack.success('Success');
-            context.read<ResidentBloc>().add(
-              FetchResidents(orgId: authentication.profile?.orgId ?? ""),
+            context.read<ResidentListBloc>().add(
+              FetchResidents(
+                orgId: authentication.profile?.orgId ?? '',
+                isSelectionMode: false,
+              ),
             );
             Navigator.pop(context);
           } else {
@@ -531,7 +536,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         phone: phone.isNotEmpty ? phone : null,
         role: role,
         signUpType: widget.type,
-        orgId: orgId??"",
+        orgId: orgId ?? "",
         isManagedCreation: isManagedCreation,
         profileDetails: profileDetails,
       ),

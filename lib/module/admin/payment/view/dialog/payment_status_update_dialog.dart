@@ -26,17 +26,30 @@ void showPaymentStatusUpdateDialog(BuildContext context, Payment payment) {
           currentStatus: payment.status,
           statuses: nextStatuses,
           isLoading: false,
-          onSubmit: ({required status, paidDate, bounceReason}) async {
-            context.read<PaymentBloc>().add(
-              UpdatePaymentStatusEvent(
-                paymentId: payment.id,
-                currentStatus: payment.status,
-                newStatus: status,
-                paidDate: paidDate,
-                bounceReason: bounceReason,
-              ),
-            );
-          },
+          onSubmit:
+              ({
+                required status,
+                paidDate,
+                bounceReason,
+                bankName,
+                chequeNumber,
+                chequeAmount,
+                chequeDate,
+              }) async {
+                context.read<PaymentBloc>().add(
+                  UpdatePaymentStatusEvent(
+                    paymentId: payment.id,
+                    currentStatus: payment.status,
+                    newStatus: status,
+                    paidDate: paidDate,
+                    bounceReason: bounceReason,
+                    bankName: bankName,
+                    chequeNumber: chequeNumber,
+                    chequeAmount: chequeAmount,
+                    chequeDate: chequeDate,
+                  ),
+                );
+              },
         ),
       );
     },

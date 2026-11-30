@@ -24,6 +24,7 @@ _Lease _$LeaseFromJson(Map<String, dynamic> json) => _Lease(
       $enumDecodeNullable(_$LeaseStatusEnumMap, json['status']) ??
       LeaseStatus.draft,
   description: json['description'] as String?,
+  leaseUrl: json['lease_url'] as String?,
   createdAt: DateTime.parse(json['created_at'] as String),
   updatedAt: DateTime.parse(json['updated_at'] as String),
   deletedAt: json['deleted_at'] == null
@@ -47,6 +48,7 @@ Map<String, dynamic> _$LeaseToJson(_Lease instance) => <String, dynamic>{
   'number_of_cheques': instance.numberOfCheques,
   'status': _$LeaseStatusEnumMap[instance.status]!,
   'description': instance.description,
+  'lease_url': instance.leaseUrl,
   'created_at': instance.createdAt.toIso8601String(),
   'updated_at': instance.updatedAt.toIso8601String(),
   'deleted_at': instance.deletedAt?.toIso8601String(),

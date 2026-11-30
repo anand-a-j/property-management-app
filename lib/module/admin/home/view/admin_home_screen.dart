@@ -9,6 +9,7 @@ import 'package:naseem/module/admin/settings/view/settings_screen.dart';
 
 import '../../../../core/bloc/cubit/app_cubit.dart';
 import '../../../../core/core.dart';
+import '../../maintainence/view/list/maintenance_list_screen.dart';
 import '../widgets/admin_home_nav_bar.dart';
 
 class AdminHomeScreen extends StatefulWidget {
@@ -97,11 +98,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                 AdminDashboardScreen(),
                 CommunityListScreen(),
                 ResidentListScreen(),
-                PaymentListScreen(
-                  isFromResident: false,
-                  leaseId: null,
-                ),
-                SettingsScreen(isFromResident: false,),
+                PaymentListScreen(isFromResident: false, leaseId: null),
+                MaintenanceListScreen(isFromResident: false, unitId: null),
+                SettingsScreen(isFromResident: false),
               ],
             ),
             bottomNavigationBar: SafeArea(

@@ -13,8 +13,8 @@ class ResidentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final firstName = resident.profileDetails?.firstName?.trim() ?? '';
-    final lastName = resident.profileDetails?.lastName?.trim() ?? '';
+    final firstName = resident.profileDetails?.firstName.trim() ?? '';
+    final lastName = resident.profileDetails?.lastName.trim() ?? '';
 
     final residentDisplayName = (firstName.isEmpty && lastName.isEmpty)
         ? resident.residentName
@@ -63,6 +63,13 @@ class ResidentCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   resident.profile.phone ?? "",
+                  style: context.bodyMedium?.copyWith(
+                    color: context.secondary.withValues(alpha: 0.75),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  resident.profile.email ?? "",
                   style: context.bodyMedium?.copyWith(
                     color: context.secondary.withValues(alpha: 0.75),
                   ),

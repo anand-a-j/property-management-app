@@ -8,6 +8,8 @@ import 'package:naseem/module/admin/unit/view/add_unit/add_unit_screen.dart';
 import 'package:naseem/module/admin/unit/view/unit_details/unit_details_screen.dart';
 import 'package:naseem/module/auth/core/controller/repo/auth_repo.dart';
 import 'package:naseem/module/auth/password/controller/bloc/change_password_bloc.dart';
+import 'package:naseem/module/doc_management/controller/cubit/document_cubit.dart';
+import 'package:naseem/module/doc_management/controller/document_repo.dart';
 import 'package:naseem/module/platform_admin/view/platform_dashboard_screen.dart';
 import 'package:naseem/module/staff/view/staff_list/staff_list_screen.dart';
 import 'package:naseem/routes/args/resident_lease_details_args.dart';
@@ -298,11 +300,14 @@ final GoRouter router = GoRouter(
 
         return SlideTransitionPage(
           beginOffset: const Offset(1, 0),
-          page: AddLeaseScreen(
-            unit: args.unit,
-            lease: args.lease,
-            isEdit: args.isEdit,
-            community: args.community,
+          page: BlocProvider<DocumentCubit>(
+            create: (context) => DocumentCubit(DocumentRepo()),
+            child: AddLeaseScreen(
+              unit: args.unit,
+              lease: args.lease,
+              isEdit: args.isEdit,
+              community: args.community,
+            ),
           ),
         );
       },

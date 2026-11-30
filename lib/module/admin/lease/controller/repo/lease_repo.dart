@@ -22,6 +22,7 @@ class LeaseRepo {
     required String paymentFrequency,
     required int numberOfCheques,
     String? description,
+    String? leaseUrl,
     String status = 'draft',
   }) async {
     try {
@@ -40,6 +41,7 @@ class LeaseRepo {
             'number_of_cheques': numberOfCheques,
             'status': status,
             'description': description,
+            'lease_url': leaseUrl,
           })
           .select()
           .single();
@@ -51,19 +53,16 @@ class LeaseRepo {
   }
 
   // ASSIGN LEASE TO UNIT
+
   Future<DataResponse<bool>> assignLeaseToUnit({
     required String leaseId,
     required String unitId,
   }) async {
     try {
-      await _client
-          .from('leases')
-          .update({
-            'unit_id': unitId,
-            'status': 'active',
-            'updated_at': DateTime.now().toUtc().toIso8601String(),
-          })
-          .eq('id', leaseId);
+      await _client.rpc(
+        'assign_lease_to_unit',
+        params: {'p_lease_id': leaseId, 'p_unit_id': unitId},
+      );
 
       return DataResponse(data: true);
     } catch (e, stack) {
@@ -72,6 +71,29 @@ class LeaseRepo {
       );
     }
   }
+
+  // Remove later
+  // Future<DataResponse<bool>> assignLeaseToUnit({
+  //   required String leaseId,
+  //   required String unitId,
+  // }) async {
+  //   try {
+  //     await _client
+  //         .from('leases')
+  //         .update({
+  //           'unit_id': unitId,
+  //           'status': 'active',
+  //           'updated_at': DateTime.now().toUtc().toIso8601String(),
+  //         })
+  //         .eq('id', leaseId);
+
+  //     return DataResponse(data: true);
+  //   } catch (e, stack) {
+  //     return DataResponse(
+  //       error: errorlog("LeaseRepo.assignLeaseToUnit", e, stack),
+  //     );
+  //   }
+  // }
 
   // GET ACTIVE LEASE
   Future<DataResponse<Lease?>> getActiveLease({
@@ -124,6 +146,7 @@ class LeaseRepo {
     int? numberOfCheques,
     String? status,
     String? description,
+    String? leaseUrl,
   }) async {
     try {
       final updates = <String, dynamic>{};
@@ -166,6 +189,10 @@ class LeaseRepo {
 
       if (description != null) {
         updates['description'] = description;
+      }
+
+      if (leaseUrl != null) {
+        updates['lease_url'] = leaseUrl;
       }
 
       final data = await _client

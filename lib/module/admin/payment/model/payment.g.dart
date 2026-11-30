@@ -25,6 +25,11 @@ _Payment _$PaymentFromJson(Map<String, dynamic> json) => _Payment(
       ? null
       : DateTime.parse(json['cheque_submitted_at'] as String),
   bounceReason: json['bounce_reason'] as String?,
+  bankName: json['bank_name'] as String?,
+  chequeAmount: (json['cheque_amount'] as num?)?.toDouble(),
+  chequeDate: json['cheque_date'] == null
+      ? null
+      : DateTime.parse(json['cheque_date'] as String),
   description: json['description'] as String?,
   createdAt: DateTime.parse(json['created_at'] as String),
   updatedAt: DateTime.parse(json['updated_at'] as String),
@@ -49,6 +54,9 @@ Map<String, dynamic> _$PaymentToJson(_Payment instance) => <String, dynamic>{
   'cheque_copy_path': instance.chequeCopyPath,
   'cheque_submitted_at': instance.chequeSubmittedAt?.toIso8601String(),
   'bounce_reason': instance.bounceReason,
+  'bank_name': instance.bankName,
+  'cheque_amount': instance.chequeAmount,
+  'cheque_date': instance.chequeDate?.toIso8601String(),
   'description': instance.description,
   'created_at': instance.createdAt.toIso8601String(),
   'updated_at': instance.updatedAt.toIso8601String(),

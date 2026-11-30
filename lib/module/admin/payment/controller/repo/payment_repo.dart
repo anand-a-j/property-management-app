@@ -54,9 +54,13 @@ class PaymentRepo {
     required PaymentStatus newStatus,
     DateTime? paidDate,
     String? bounceReason,
+    String? bankName,
+    String? chequeNumber,
+    double? chequeAmount,
+    DateTime? chequeDate,
   }) async {
     try {
-      // Validate the transition.
+      // Validate status transition.
       if (!currentStatus.nextStatuses().contains(newStatus)) {
         throw ArgumentError(
           'Invalid payment status transition: '
@@ -64,7 +68,7 @@ class PaymentRepo {
         );
       }
 
-      // Require a reason when a payment is bounced.
+      // Require reason when payment is bounced.
       if (newStatus == PaymentStatus.bounced &&
           (bounceReason == null || bounceReason.trim().isEmpty)) {
         throw ArgumentError('A reason is required when bouncing a payment.');
@@ -78,10 +82,14 @@ class PaymentRepo {
       if (newStatus == PaymentStatus.paid) {
         final date = paidDate ?? DateTime.now();
 
-        updates['paid_date'] = date.toIso8601String().split('T').first;
-
-        // Clear any previous bounce information.
-        updates['bounce_reason'] = null;
+        updates.addAll({
+          'paid_date': date.toIso8601String().split('T').first,
+          'bounce_reason': null,
+          'bank_name': bankName?.trim(),
+          'cheque_number': chequeNumber?.trim(),
+          'cheque_amount': chequeAmount,
+          'cheque_date': chequeDate?.toIso8601String().split('T').first,
+        });
       }
 
       if (newStatus == PaymentStatus.bounced) {
@@ -133,7 +141,7 @@ class PaymentRepo {
       }
 
       final data = await query
-          .order('due_date', ascending: false)
+          .order('due_date', ascending: true)
           .range(from, to);
 
       final payments = (data as List)
@@ -154,8 +162,8 @@ class PaymentRepo {
     required DateTime dueDate,
     required double amount,
     required PaymentType paymentType,
-    String? chequeNumber,
-    String? description,
+    required String? chequeNumber,
+    required String? description,
   }) async {
     try {
       final data = await _client
