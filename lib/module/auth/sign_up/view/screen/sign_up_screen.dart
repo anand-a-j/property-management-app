@@ -349,12 +349,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
   // ------------------------------------------------------------
 
   CustomTextField _emiratesIdTextField() {
+    final isManagerInvite = _isResident && authentication.isAuthenticated;
+
     return CustomTextField(
       controller: _formController.emiratesIdController,
-      textInputType: TextInputType.number,
-      labelText: 'Emirates ID',
+      textInputType: TextInputType.text,
+      labelText: isManagerInvite ? 'Emirates ID (Optional)' : 'Emirates ID',
       hintText: '784-XXXX-XXXXXXX-X',
-      validator: (v) => InputVaildator.validateEmiratesId(v),
+      validator: (v) {
+        if (isManagerInvite && (v == null || v.trim().isEmpty)) {
+          return null;
+        }
+        // return InputVaildator.validateEmiratesId(v);
+      },
     );
   }
 

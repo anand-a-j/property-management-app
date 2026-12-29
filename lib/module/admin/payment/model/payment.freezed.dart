@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'payment.dart';
@@ -9,6 +9,7 @@ part of 'payment.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PaymentCopyWith<Payment> get copyWith => _$PaymentCopyWithImpl<Payment>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.paymentNumber, paymentNumber) || other.paymentNumber == paymentNumber)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paidDate, paidDate) || other.paidDate == paidDate)&&(identical(other.chequeNumber, chequeNumber) || other.chequeNumber == chequeNumber)&&(identical(other.chequeCopyPath, chequeCopyPath) || other.chequeCopyPath == chequeCopyPath)&&(identical(other.chequeSubmittedAt, chequeSubmittedAt) || other.chequeSubmittedAt == chequeSubmittedAt)&&(identical(other.bounceReason, bounceReason) || other.bounceReason == bounceReason)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.chequeAmount, chequeAmount) || other.chequeAmount == chequeAmount)&&(identical(other.chequeDate, chequeDate) || other.chequeDate == chequeDate)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.lease, lease) || other.lease == lease));
+  final _this = this as Payment;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Payment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.paymentNumber, _this.paymentNumber) || other.paymentNumber == _this.paymentNumber)&&(identical(other.leaseId, _this.leaseId) || other.leaseId == _this.leaseId)&&(identical(other.dueDate, _this.dueDate) || other.dueDate == _this.dueDate)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.paymentType, _this.paymentType) || other.paymentType == _this.paymentType)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.paidDate, _this.paidDate) || other.paidDate == _this.paidDate)&&(identical(other.chequeNumber, _this.chequeNumber) || other.chequeNumber == _this.chequeNumber)&&(identical(other.chequeCopyPath, _this.chequeCopyPath) || other.chequeCopyPath == _this.chequeCopyPath)&&(identical(other.chequeSubmittedAt, _this.chequeSubmittedAt) || other.chequeSubmittedAt == _this.chequeSubmittedAt)&&(identical(other.bounceReason, _this.bounceReason) || other.bounceReason == _this.bounceReason)&&(identical(other.bankName, _this.bankName) || other.bankName == _this.bankName)&&(identical(other.chequeAmount, _this.chequeAmount) || other.chequeAmount == _this.chequeAmount)&&(identical(other.chequeDate, _this.chequeDate) || other.chequeDate == _this.chequeDate)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt)&&(identical(other.lease, _this.lease) || other.lease == _this.lease));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,paymentNumber,leaseId,dueDate,amount,paymentType,status,paidDate,chequeNumber,chequeCopyPath,chequeSubmittedAt,bounceReason,bankName,chequeAmount,chequeDate,description,createdAt,updatedAt,deletedAt,lease]);
+int get hashCode {
+  final _this = this as Payment;
+  return Object.hashAll([runtimeType,_this.id,_this.paymentNumber,_this.leaseId,_this.dueDate,_this.amount,_this.paymentType,_this.status,_this.paidDate,_this.chequeNumber,_this.chequeCopyPath,_this.chequeSubmittedAt,_this.bounceReason,_this.bankName,_this.chequeAmount,_this.chequeDate,_this.description,_this.createdAt,_this.updatedAt,_this.deletedAt,_this.lease]);
+}
 
 @override
 String toString() {
-  return 'Payment(id: $id, paymentNumber: $paymentNumber, leaseId: $leaseId, dueDate: $dueDate, amount: $amount, paymentType: $paymentType, status: $status, paidDate: $paidDate, chequeNumber: $chequeNumber, chequeCopyPath: $chequeCopyPath, chequeSubmittedAt: $chequeSubmittedAt, bounceReason: $bounceReason, bankName: $bankName, chequeAmount: $chequeAmount, chequeDate: $chequeDate, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, lease: $lease)';
+  final _this = this as Payment;
+  return 'Payment(id: ${_this.id}, paymentNumber: ${_this.paymentNumber}, leaseId: ${_this.leaseId}, dueDate: ${_this.dueDate}, amount: ${_this.amount}, paymentType: ${_this.paymentType}, status: ${_this.status}, paidDate: ${_this.paidDate}, chequeNumber: ${_this.chequeNumber}, chequeCopyPath: ${_this.chequeCopyPath}, chequeSubmittedAt: ${_this.chequeSubmittedAt}, bounceReason: ${_this.bounceReason}, bankName: ${_this.bankName}, chequeAmount: ${_this.chequeAmount}, chequeDate: ${_this.chequeDate}, description: ${_this.description}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt}, lease: ${_this.lease})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PaymentCopyWithImpl<$Res>
 /// Create a copy of Payment
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? paymentNumber = null,Object? leaseId = null,Object? dueDate = null,Object? amount = null,Object? paymentType = null,Object? status = null,Object? paidDate = freezed,Object? chequeNumber = freezed,Object? chequeCopyPath = freezed,Object? chequeSubmittedAt = freezed,Object? bounceReason = freezed,Object? bankName = freezed,Object? chequeAmount = freezed,Object? chequeDate = freezed,Object? description = freezed,Object? createdAt = null,Object? updatedAt = null,Object? deletedAt = freezed,Object? lease = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Payment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,paymentNumber: null == paymentNumber ? _self.paymentNumber : paymentNumber // ignore: cast_nullable_to_non_nullable
 as String,leaseId: null == leaseId ? _self.leaseId : leaseId // ignore: cast_nullable_to_non_nullable
@@ -277,16 +283,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.paymentNumber, paymentNumber) || other.paymentNumber == paymentNumber)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paidDate, paidDate) || other.paidDate == paidDate)&&(identical(other.chequeNumber, chequeNumber) || other.chequeNumber == chequeNumber)&&(identical(other.chequeCopyPath, chequeCopyPath) || other.chequeCopyPath == chequeCopyPath)&&(identical(other.chequeSubmittedAt, chequeSubmittedAt) || other.chequeSubmittedAt == chequeSubmittedAt)&&(identical(other.bounceReason, bounceReason) || other.bounceReason == bounceReason)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.chequeAmount, chequeAmount) || other.chequeAmount == chequeAmount)&&(identical(other.chequeDate, chequeDate) || other.chequeDate == chequeDate)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.lease, lease) || other.lease == lease));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.paymentNumber, paymentNumber) || other.paymentNumber == paymentNumber)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.paymentType, paymentType) || other.paymentType == paymentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.paidDate, paidDate) || other.paidDate == paidDate)&&(identical(other.chequeNumber, chequeNumber) || other.chequeNumber == chequeNumber)&&(identical(other.chequeCopyPath, chequeCopyPath) || other.chequeCopyPath == chequeCopyPath)&&(identical(other.chequeSubmittedAt, chequeSubmittedAt) || other.chequeSubmittedAt == chequeSubmittedAt)&&(identical(other.bounceReason, bounceReason) || other.bounceReason == bounceReason)&&(identical(other.bankName, bankName) || other.bankName == bankName)&&(identical(other.chequeAmount, chequeAmount) || other.chequeAmount == chequeAmount)&&(identical(other.chequeDate, chequeDate) || other.chequeDate == chequeDate)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.lease, lease) || other.lease == lease));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,paymentNumber,leaseId,dueDate,amount,paymentType,status,paidDate,chequeNumber,chequeCopyPath,chequeSubmittedAt,bounceReason,bankName,chequeAmount,chequeDate,description,createdAt,updatedAt,deletedAt,lease]);
+int get hashCode {
+    return Object.hashAll([runtimeType,id,paymentNumber,leaseId,dueDate,amount,paymentType,status,paidDate,chequeNumber,chequeCopyPath,chequeSubmittedAt,bounceReason,bankName,chequeAmount,chequeDate,description,createdAt,updatedAt,deletedAt,lease]);
+}
 
 @override
 String toString() {
-  return 'Payment(id: $id, paymentNumber: $paymentNumber, leaseId: $leaseId, dueDate: $dueDate, amount: $amount, paymentType: $paymentType, status: $status, paidDate: $paidDate, chequeNumber: $chequeNumber, chequeCopyPath: $chequeCopyPath, chequeSubmittedAt: $chequeSubmittedAt, bounceReason: $bounceReason, bankName: $bankName, chequeAmount: $chequeAmount, chequeDate: $chequeDate, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, lease: $lease)';
+    return 'Payment(id: $id, paymentNumber: $paymentNumber, leaseId: $leaseId, dueDate: $dueDate, amount: $amount, paymentType: $paymentType, status: $status, paidDate: $paidDate, chequeNumber: $chequeNumber, chequeCopyPath: $chequeCopyPath, chequeSubmittedAt: $chequeSubmittedAt, bounceReason: $bounceReason, bankName: $bankName, chequeAmount: $chequeAmount, chequeDate: $chequeDate, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, lease: $lease)';
 }
 
 

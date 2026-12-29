@@ -78,10 +78,12 @@ class _LeaseListScreenState extends State<LeaseListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: widget.isSelectionMode ? 'Select Lease' : 'Leases',
-        leadingOnTap: () => context.pop(),
-      ),
+      appBar: widget.isSelectionMode
+          ? CustomAppBar(
+              title: 'Select Lease',
+              leadingOnTap: () => context.pop(),
+            )
+          : null,
       body: Column(
         children: [
           SearchTextField(title: 'Search Leases', onChanged: _onSearch),

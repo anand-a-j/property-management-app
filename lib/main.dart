@@ -13,7 +13,11 @@ import 'package:naseem/module/admin/lease/controller/blocs/bloc/active_lease_blo
 import 'package:naseem/module/admin/lease/controller/blocs/bloc/lease_bloc.dart';
 import 'package:naseem/module/admin/lease/controller/blocs/bloc/lease_list_bloc.dart';
 import 'package:naseem/module/admin/lease/controller/blocs/bloc/lease_movement_bloc.dart';
+import 'package:naseem/module/admin/lease/controller/blocs/move_out/lease_move_out_bloc.dart';
+import 'package:naseem/module/admin/lease/controller/blocs/renewal/lease_renewal_bloc.dart';
+import 'package:naseem/module/admin/lease/controller/repo/lease_move_out_repo.dart';
 import 'package:naseem/module/admin/lease/controller/repo/lease_movement_repo.dart';
+import 'package:naseem/module/admin/lease/controller/repo/lease_renewal_repo.dart';
 import 'package:naseem/module/admin/lease/controller/repo/lease_repo.dart';
 import 'package:naseem/module/admin/maintainence/controller/bloc/bloc/maintenance_list_bloc.dart';
 import 'package:naseem/module/admin/payment/controller/bloc/bloc/payment_list_bloc.dart';
@@ -29,7 +33,9 @@ import 'package:naseem/module/admin/visitor/controller/bloc/bloc/visitor_list_bl
 import 'package:naseem/module/admin/visitor/controller/bloc/visitor_bloc.dart';
 import 'package:naseem/module/admin/visitor/controller/repo/visitor_repo.dart';
 import 'package:naseem/module/auth/core/controller/bloc/auth_bloc.dart';
+import 'package:naseem/module/auth/core/controller/repo/auth_repo.dart';
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
+import 'package:naseem/module/auth/password/controller/bloc/change_password_bloc.dart';
 import 'package:naseem/module/auth/profile/bloc/profile_bloc.dart';
 import 'package:naseem/module/auth/profile/controller/profile_repo.dart';
 import 'package:naseem/module/platform_admin/controller/bloc/manager_bloc.dart';
@@ -53,6 +59,7 @@ import 'module/admin/maintainence/controller/repo/maintenance_repo.dart';
 import 'module/admin/resident/controller/bloc/resident_bloc.dart';
 import 'module/admin/resident/controller/repo/resident_repo.dart';
 import 'module/resident/home/controller/bloc/resident_details_bloc.dart';
+import 'module/resident/onboarding/controller/bloc/tenant_onboarding_bloc.dart';
 import 'module/staff/controller/maintaince_staff/bloc/maintenance_staff_bloc.dart';
 import 'module/staff/controller/maintaince_staff/repo/maintaince_staff_repo.dart';
 import 'routes/routes.dart';
@@ -103,6 +110,16 @@ void main() async {
         BlocProvider<LeaseMovementBloc>(
           create: (context) =>
               LeaseMovementBloc(repository: LeaseMovementRepo()),
+        ),
+        BlocProvider<TenantOnboardingBloc>(
+          create: (context) =>
+              TenantOnboardingBloc(repository: LeaseMovementRepo()),
+        ),
+        BlocProvider<LeaseRenewalBloc>(
+          create: (context) => LeaseRenewalBloc(repo: LeaseRenewalRepo()),
+        ),
+        BlocProvider<LeaseMoveOutBloc>(
+          create: (context) => LeaseMoveOutBloc(repo: LeaseMoveOutRepo()),
         ),
         BlocProvider<PaymentBloc>(
           create: (context) => PaymentBloc(paymentRepo: PaymentRepo()),
@@ -156,7 +173,9 @@ void main() async {
         BlocProvider<ProfileBloc>(
           create: (context) => ProfileBloc(profileRepo: ProfileRepo()),
         ),
-      
+        BlocProvider<ChangePasswordBloc>(
+          create: (context) => ChangePasswordBloc(authRepo: AuthRepo()),
+        ),
       ],
       child: const MyApp(),
     ),

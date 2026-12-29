@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'dashboard_stats.dart';
@@ -9,6 +9,7 @@ part of 'dashboard_stats.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $DashboardStatsCopyWith<DashboardStats> get copyWith => _$DashboardStatsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardStats&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupied, occupied) || other.occupied == occupied)&&(identical(other.vacant, vacant) || other.vacant == vacant)&&(identical(other.maintenance, maintenance) || other.maintenance == maintenance)&&(identical(other.rentCollected, rentCollected) || other.rentCollected == rentCollected)&&(identical(other.overdueCount, overdueCount) || other.overdueCount == overdueCount)&&(identical(other.rentDueTotal, rentDueTotal) || other.rentDueTotal == rentDueTotal));
+  final _this = this as DashboardStats;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardStats&&(identical(other.totalUnits, _this.totalUnits) || other.totalUnits == _this.totalUnits)&&(identical(other.occupied, _this.occupied) || other.occupied == _this.occupied)&&(identical(other.vacant, _this.vacant) || other.vacant == _this.vacant)&&(identical(other.maintenance, _this.maintenance) || other.maintenance == _this.maintenance)&&(identical(other.rentCollected, _this.rentCollected) || other.rentCollected == _this.rentCollected)&&(identical(other.overdueCount, _this.overdueCount) || other.overdueCount == _this.overdueCount)&&(identical(other.rentDueTotal, _this.rentDueTotal) || other.rentDueTotal == _this.rentDueTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalUnits,occupied,vacant,maintenance,rentCollected,overdueCount,rentDueTotal);
+int get hashCode {
+  final _this = this as DashboardStats;
+  return Object.hash(runtimeType,_this.totalUnits,_this.occupied,_this.vacant,_this.maintenance,_this.rentCollected,_this.overdueCount,_this.rentDueTotal);
+}
 
 @override
 String toString() {
-  return 'DashboardStats(totalUnits: $totalUnits, occupied: $occupied, vacant: $vacant, maintenance: $maintenance, rentCollected: $rentCollected, overdueCount: $overdueCount, rentDueTotal: $rentDueTotal)';
+  final _this = this as DashboardStats;
+  return 'DashboardStats(totalUnits: ${_this.totalUnits}, occupied: ${_this.occupied}, vacant: ${_this.vacant}, maintenance: ${_this.maintenance}, rentCollected: ${_this.rentCollected}, overdueCount: ${_this.overdueCount}, rentDueTotal: ${_this.rentDueTotal})';
 }
 
 
@@ -66,7 +72,7 @@ class _$DashboardStatsCopyWithImpl<$Res>
 /// Create a copy of DashboardStats
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalUnits = null,Object? occupied = null,Object? vacant = null,Object? maintenance = null,Object? rentCollected = null,Object? overdueCount = null,Object? rentDueTotal = null,}) {
-  return _then(_self.copyWith(
+  return _then(DashboardStats(
 totalUnits: null == totalUnits ? _self.totalUnits : totalUnits // ignore: cast_nullable_to_non_nullable
 as int,occupied: null == occupied ? _self.occupied : occupied // ignore: cast_nullable_to_non_nullable
 as int,vacant: null == vacant ? _self.vacant : vacant // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DashboardStats&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupied, occupied) || other.occupied == occupied)&&(identical(other.vacant, vacant) || other.vacant == vacant)&&(identical(other.maintenance, maintenance) || other.maintenance == maintenance)&&(identical(other.rentCollected, rentCollected) || other.rentCollected == rentCollected)&&(identical(other.overdueCount, overdueCount) || other.overdueCount == overdueCount)&&(identical(other.rentDueTotal, rentDueTotal) || other.rentDueTotal == rentDueTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DashboardStats&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupied, occupied) || other.occupied == occupied)&&(identical(other.vacant, vacant) || other.vacant == vacant)&&(identical(other.maintenance, maintenance) || other.maintenance == maintenance)&&(identical(other.rentCollected, rentCollected) || other.rentCollected == rentCollected)&&(identical(other.overdueCount, overdueCount) || other.overdueCount == overdueCount)&&(identical(other.rentDueTotal, rentDueTotal) || other.rentDueTotal == rentDueTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalUnits,occupied,vacant,maintenance,rentCollected,overdueCount,rentDueTotal);
+int get hashCode {
+    return Object.hash(runtimeType,totalUnits,occupied,vacant,maintenance,rentCollected,overdueCount,rentDueTotal);
+}
 
 @override
 String toString() {
-  return 'DashboardStats(totalUnits: $totalUnits, occupied: $occupied, vacant: $vacant, maintenance: $maintenance, rentCollected: $rentCollected, overdueCount: $overdueCount, rentDueTotal: $rentDueTotal)';
+    return 'DashboardStats(totalUnits: $totalUnits, occupied: $occupied, vacant: $vacant, maintenance: $maintenance, rentCollected: $rentCollected, overdueCount: $overdueCount, rentDueTotal: $rentDueTotal)';
 }
 
 

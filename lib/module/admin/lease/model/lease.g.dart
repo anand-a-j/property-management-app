@@ -11,6 +11,7 @@ _Lease _$LeaseFromJson(Map<String, dynamic> json) => _Lease(
   leaseNumber: json['lease_number'] as String,
   unitId: json['unit_id'] as String,
   residentId: json['resident_id'] as String,
+  previousLeaseId: json['previous_lease_id'] as String?,
   startDate: DateTime.parse(json['start_date'] as String),
   endDate: DateTime.parse(json['end_date'] as String),
   annualRent: (json['annual_rent'] as num).toDouble(),
@@ -40,6 +41,7 @@ Map<String, dynamic> _$LeaseToJson(_Lease instance) => <String, dynamic>{
   'lease_number': instance.leaseNumber,
   'unit_id': instance.unitId,
   'resident_id': instance.residentId,
+  'previous_lease_id': instance.previousLeaseId,
   'start_date': instance.startDate.toIso8601String(),
   'end_date': instance.endDate.toIso8601String(),
   'annual_rent': instance.annualRent,
@@ -64,7 +66,10 @@ const _$PaymentFrequencyEnumMap = {
 
 const _$LeaseStatusEnumMap = {
   LeaseStatus.draft: 'draft',
+  LeaseStatus.awaitingMoveIn: 'awaiting_move_in',
+  LeaseStatus.scheduled: 'scheduled',
   LeaseStatus.active: 'active',
+  LeaseStatus.endingSoon: 'ending_soon',
   LeaseStatus.expired: 'expired',
   LeaseStatus.terminated: 'terminated',
   LeaseStatus.cancelled: 'cancelled',

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'maintenance_request.dart';
@@ -9,6 +9,7 @@ part of 'maintenance_request.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $MaintenanceRequestCopyWith<MaintenanceRequest> get copyWith => _$MaintenanceReq
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MaintenanceRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityId, communityId) || other.communityId == communityId)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.ticketNumber, ticketNumber) || other.ticketNumber == ticketNumber)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.issueTitle, issueTitle) || other.issueTitle == issueTitle)&&(identical(other.issueType, issueType) || other.issueType == issueType)&&(identical(other.description, description) || other.description == description)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.status, status) || other.status == status)&&(identical(other.assignedTo, assignedTo) || other.assignedTo == assignedTo)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.approvedAt, approvedAt) || other.approvedAt == approvedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.closedAt, closedAt) || other.closedAt == closedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as MaintenanceRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MaintenanceRequest&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orgId, _this.orgId) || other.orgId == _this.orgId)&&(identical(other.unitId, _this.unitId) || other.unitId == _this.unitId)&&(identical(other.unitName, _this.unitName) || other.unitName == _this.unitName)&&(identical(other.communityId, _this.communityId) || other.communityId == _this.communityId)&&(identical(other.communityName, _this.communityName) || other.communityName == _this.communityName)&&(identical(other.ticketNumber, _this.ticketNumber) || other.ticketNumber == _this.ticketNumber)&&(identical(other.createdBy, _this.createdBy) || other.createdBy == _this.createdBy)&&(identical(other.residentId, _this.residentId) || other.residentId == _this.residentId)&&(identical(other.issueTitle, _this.issueTitle) || other.issueTitle == _this.issueTitle)&&(identical(other.issueType, _this.issueType) || other.issueType == _this.issueType)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.priority, _this.priority) || other.priority == _this.priority)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.assignedTo, _this.assignedTo) || other.assignedTo == _this.assignedTo)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.rejectionReason, _this.rejectionReason) || other.rejectionReason == _this.rejectionReason)&&(identical(other.approvedAt, _this.approvedAt) || other.approvedAt == _this.approvedAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt)&&(identical(other.closedAt, _this.closedAt) || other.closedAt == _this.closedAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,orgId,unitId,unitName,communityId,communityName,ticketNumber,createdBy,residentId,issueTitle,issueType,description,priority,status,assignedTo,reviewedBy,reviewedAt,rejectionReason,approvedAt,completedAt,closedAt,createdAt,updatedAt]);
+int get hashCode {
+  final _this = this as MaintenanceRequest;
+  return Object.hashAll([runtimeType,_this.id,_this.orgId,_this.unitId,_this.unitName,_this.communityId,_this.communityName,_this.ticketNumber,_this.createdBy,_this.residentId,_this.issueTitle,_this.issueType,_this.description,_this.priority,_this.status,_this.assignedTo,_this.reviewedBy,_this.reviewedAt,_this.rejectionReason,_this.approvedAt,_this.completedAt,_this.closedAt,_this.createdAt,_this.updatedAt]);
+}
 
 @override
 String toString() {
-  return 'MaintenanceRequest(id: $id, orgId: $orgId, unitId: $unitId, unitName: $unitName, communityId: $communityId, communityName: $communityName, ticketNumber: $ticketNumber, createdBy: $createdBy, residentId: $residentId, issueTitle: $issueTitle, issueType: $issueType, description: $description, priority: $priority, status: $status, assignedTo: $assignedTo, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, rejectionReason: $rejectionReason, approvedAt: $approvedAt, completedAt: $completedAt, closedAt: $closedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as MaintenanceRequest;
+  return 'MaintenanceRequest(id: ${_this.id}, orgId: ${_this.orgId}, unitId: ${_this.unitId}, unitName: ${_this.unitName}, communityId: ${_this.communityId}, communityName: ${_this.communityName}, ticketNumber: ${_this.ticketNumber}, createdBy: ${_this.createdBy}, residentId: ${_this.residentId}, issueTitle: ${_this.issueTitle}, issueType: ${_this.issueType}, description: ${_this.description}, priority: ${_this.priority}, status: ${_this.status}, assignedTo: ${_this.assignedTo}, reviewedBy: ${_this.reviewedBy}, reviewedAt: ${_this.reviewedAt}, rejectionReason: ${_this.rejectionReason}, approvedAt: ${_this.approvedAt}, completedAt: ${_this.completedAt}, closedAt: ${_this.closedAt}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -66,7 +72,7 @@ class _$MaintenanceRequestCopyWithImpl<$Res>
 /// Create a copy of MaintenanceRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? orgId = null,Object? unitId = null,Object? unitName = freezed,Object? communityId = freezed,Object? communityName = freezed,Object? ticketNumber = null,Object? createdBy = null,Object? residentId = freezed,Object? issueTitle = null,Object? issueType = null,Object? description = null,Object? priority = null,Object? status = null,Object? assignedTo = freezed,Object? reviewedBy = freezed,Object? reviewedAt = freezed,Object? rejectionReason = freezed,Object? approvedAt = freezed,Object? completedAt = freezed,Object? closedAt = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(MaintenanceRequest(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,orgId: null == orgId ? _self.orgId : orgId // ignore: cast_nullable_to_non_nullable
 as String,unitId: null == unitId ? _self.unitId : unitId // ignore: cast_nullable_to_non_nullable
@@ -271,16 +277,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaintenanceRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityId, communityId) || other.communityId == communityId)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.ticketNumber, ticketNumber) || other.ticketNumber == ticketNumber)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.issueTitle, issueTitle) || other.issueTitle == issueTitle)&&(identical(other.issueType, issueType) || other.issueType == issueType)&&(identical(other.description, description) || other.description == description)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.status, status) || other.status == status)&&(identical(other.assignedTo, assignedTo) || other.assignedTo == assignedTo)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.approvedAt, approvedAt) || other.approvedAt == approvedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.closedAt, closedAt) || other.closedAt == closedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaintenanceRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityId, communityId) || other.communityId == communityId)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.ticketNumber, ticketNumber) || other.ticketNumber == ticketNumber)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.issueTitle, issueTitle) || other.issueTitle == issueTitle)&&(identical(other.issueType, issueType) || other.issueType == issueType)&&(identical(other.description, description) || other.description == description)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.status, status) || other.status == status)&&(identical(other.assignedTo, assignedTo) || other.assignedTo == assignedTo)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.approvedAt, approvedAt) || other.approvedAt == approvedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.closedAt, closedAt) || other.closedAt == closedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,orgId,unitId,unitName,communityId,communityName,ticketNumber,createdBy,residentId,issueTitle,issueType,description,priority,status,assignedTo,reviewedBy,reviewedAt,rejectionReason,approvedAt,completedAt,closedAt,createdAt,updatedAt]);
+int get hashCode {
+    return Object.hashAll([runtimeType,id,orgId,unitId,unitName,communityId,communityName,ticketNumber,createdBy,residentId,issueTitle,issueType,description,priority,status,assignedTo,reviewedBy,reviewedAt,rejectionReason,approvedAt,completedAt,closedAt,createdAt,updatedAt]);
+}
 
 @override
 String toString() {
-  return 'MaintenanceRequest(id: $id, orgId: $orgId, unitId: $unitId, unitName: $unitName, communityId: $communityId, communityName: $communityName, ticketNumber: $ticketNumber, createdBy: $createdBy, residentId: $residentId, issueTitle: $issueTitle, issueType: $issueType, description: $description, priority: $priority, status: $status, assignedTo: $assignedTo, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, rejectionReason: $rejectionReason, approvedAt: $approvedAt, completedAt: $completedAt, closedAt: $closedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'MaintenanceRequest(id: $id, orgId: $orgId, unitId: $unitId, unitName: $unitName, communityId: $communityId, communityName: $communityName, ticketNumber: $ticketNumber, createdBy: $createdBy, residentId: $residentId, issueTitle: $issueTitle, issueType: $issueType, description: $description, priority: $priority, status: $status, assignedTo: $assignedTo, reviewedBy: $reviewedBy, reviewedAt: $reviewedAt, rejectionReason: $rejectionReason, approvedAt: $approvedAt, completedAt: $completedAt, closedAt: $closedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

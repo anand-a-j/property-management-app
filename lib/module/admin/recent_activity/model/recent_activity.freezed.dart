@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'recent_activity.dart';
@@ -9,6 +9,7 @@ part of 'recent_activity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $RecentActivityCopyWith<RecentActivity> get copyWith => _$RecentActivityCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecentActivity&&(identical(other.activityType, activityType) || other.activityType == activityType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.activityAt, activityAt) || other.activityAt == activityAt)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.status, status) || other.status == status));
+  final _this = this as RecentActivity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecentActivity&&(identical(other.activityType, _this.activityType) || other.activityType == _this.activityType)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.activityAt, _this.activityAt) || other.activityAt == _this.activityAt)&&(identical(other.dueDate, _this.dueDate) || other.dueDate == _this.dueDate)&&(identical(other.referenceId, _this.referenceId) || other.referenceId == _this.referenceId)&&(identical(other.unitName, _this.unitName) || other.unitName == _this.unitName)&&(identical(other.communityName, _this.communityName) || other.communityName == _this.communityName)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityType,title,description,activityAt,dueDate,referenceId,unitName,communityName,status);
+int get hashCode {
+  final _this = this as RecentActivity;
+  return Object.hash(runtimeType,_this.activityType,_this.title,_this.description,_this.activityAt,_this.dueDate,_this.referenceId,_this.unitName,_this.communityName,_this.status);
+}
 
 @override
 String toString() {
-  return 'RecentActivity(activityType: $activityType, title: $title, description: $description, activityAt: $activityAt, dueDate: $dueDate, referenceId: $referenceId, unitName: $unitName, communityName: $communityName, status: $status)';
+  final _this = this as RecentActivity;
+  return 'RecentActivity(activityType: ${_this.activityType}, title: ${_this.title}, description: ${_this.description}, activityAt: ${_this.activityAt}, dueDate: ${_this.dueDate}, referenceId: ${_this.referenceId}, unitName: ${_this.unitName}, communityName: ${_this.communityName}, status: ${_this.status})';
 }
 
 
@@ -66,7 +72,7 @@ class _$RecentActivityCopyWithImpl<$Res>
 /// Create a copy of RecentActivity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? activityType = freezed,Object? title = freezed,Object? description = freezed,Object? activityAt = freezed,Object? dueDate = freezed,Object? referenceId = freezed,Object? unitName = freezed,Object? communityName = freezed,Object? status = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(RecentActivity(
 activityType: freezed == activityType ? _self.activityType : activityType // ignore: cast_nullable_to_non_nullable
 as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecentActivity&&(identical(other.activityType, activityType) || other.activityType == activityType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.activityAt, activityAt) || other.activityAt == activityAt)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecentActivity&&(identical(other.activityType, activityType) || other.activityType == activityType)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.activityAt, activityAt) || other.activityAt == activityAt)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.referenceId, referenceId) || other.referenceId == referenceId)&&(identical(other.unitName, unitName) || other.unitName == unitName)&&(identical(other.communityName, communityName) || other.communityName == communityName)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityType,title,description,activityAt,dueDate,referenceId,unitName,communityName,status);
+int get hashCode {
+    return Object.hash(runtimeType,activityType,title,description,activityAt,dueDate,referenceId,unitName,communityName,status);
+}
 
 @override
 String toString() {
-  return 'RecentActivity(activityType: $activityType, title: $title, description: $description, activityAt: $activityAt, dueDate: $dueDate, referenceId: $referenceId, unitName: $unitName, communityName: $communityName, status: $status)';
+    return 'RecentActivity(activityType: $activityType, title: $title, description: $description, activityAt: $activityAt, dueDate: $dueDate, referenceId: $referenceId, unitName: $unitName, communityName: $communityName, status: $status)';
 }
 
 

@@ -21,7 +21,10 @@ select
 
     -- Community
     c.id as community_id,
-    c.name as community_name
+    c.name as community_name,
+
+    -- Lease Document
+    l.lease_url
 
 from public.leases l
 inner join public.units u

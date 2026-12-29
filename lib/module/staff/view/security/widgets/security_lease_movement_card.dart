@@ -69,7 +69,45 @@ class SecurityLeaseMovementCard extends StatelessWidget {
             _buildInfoRow(
               context,
               icon: Icons.person_outline,
-              text: 'Resident: ${leaseMovement.residentName!.trim()}',
+              text:
+                  'Resident: ${leaseMovement.residentName!.trim()}'
+                  '${_hasValue(leaseMovement.residentPhone) ? ' (${leaseMovement.residentPhone!.trim()})' : ''}',
+            ),
+
+          // Preferred Move-In Date & Time
+          if (leaseMovement.preferredMoveInAt != null)
+            _buildInfoRow(
+              context,
+              icon: Icons.schedule_outlined,
+              text:
+                  'Preferred Move-in: '
+                  '${StrHelper.formatDateTime(leaseMovement.preferredMoveInAt!.toLocal())}',
+            ),
+
+          // Vehicles
+          if (leaseMovement.hasVehicle && leaseMovement.vehicles.isNotEmpty)
+            _buildInfoRow(
+              context,
+              icon: Icons.directions_car_outlined,
+              text:
+                  'Vehicles: ${leaseMovement.vehicles.map((v) => '${v.vehicleType} (${v.registrationNumber})').join(', ')}',
+            ),
+
+          // Access cards / keys
+          if (leaseMovement.accessCardsCount != null)
+            _buildInfoRow(
+              context,
+              icon: Icons.vpn_key_outlined,
+              text: 'Access Cards / Keys: ${leaseMovement.accessCardsCount}',
+            ),
+
+          // Co-occupants
+          if (leaseMovement.coOccupants.isNotEmpty)
+            _buildInfoRow(
+              context,
+              icon: Icons.people_outline,
+              text:
+                  'Co-occupants: ${leaseMovement.coOccupants.map((c) => (c.relationship != null && c.relationship!.trim().isNotEmpty) ? '${c.name} (${c.relationship!.trim()})' : c.name).join(', ')}',
             ),
 
           // Requested by
@@ -199,23 +237,17 @@ class SecurityLeaseMovementCard extends StatelessWidget {
 
   ({String label, Color color}) _formatStatus(String status) {
     switch (status) {
-      case 'pending_security':
-        return (label: 'Pending Security', color: Colors.orange);
+      case 'approved':
+        return (label: 'Ready for Check-In', color: Colors.orange);
 
-      case 'pending_manager':
+      case 'security_approved':
+        return (label: 'Awaiting Manager Approval', color: Colors.indigo);
+
+      case 'submitted':
         return (label: 'Pending Manager', color: Colors.blue);
 
-      case 'approved_by_manager':
-        return (label: 'Manager Approved', color: Colors.blue);
-
-      case 'approved_by_security':
-        return (label: 'Security Approved', color: Colors.green);
-
-      case 'rejected_by_manager':
-        return (label: 'Manager Rejected', color: Colors.red);
-
-      case 'rejected_by_security':
-        return (label: 'Security Rejected', color: Colors.red);
+      case 'rejected':
+        return (label: 'Rejected', color: Colors.red);
 
       case 'completed':
         return (label: 'Completed', color: Colors.green);

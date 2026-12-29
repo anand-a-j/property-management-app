@@ -30,3 +30,5 @@ linter:
 analyzer:
   exclude:
     - build/**
+    - android/**
+    - web/**

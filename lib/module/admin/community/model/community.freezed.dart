@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'community.dart';
@@ -9,14 +9,14 @@ part of 'community.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$Community {
 
- String? get id;@JsonKey(name: 'org_id') String? get orgId;@JsonKey(name: 'development_type') String? get developmentType;@JsonKey(name: 'community_type') String? get communityType; String? get name; String? get address; String? get description;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;@JsonKey(name: 'deleted_at') DateTime? get deletedAt;// Unit counts
-@JsonKey(name: 'total_units') int? get totalUnits;@JsonKey(name: 'occupied_units') int? get occupiedUnits;@JsonKey(name: 'vacant_units') int? get vacantUnits;
+ String? get id;@JsonKey(name: 'org_id') String? get orgId;@JsonKey(name: 'development_type') String? get developmentType;@JsonKey(name: 'community_type') String? get communityType; String? get name; String? get address; String? get description;@JsonKey(name: 'created_at') DateTime? get createdAt;@JsonKey(name: 'updated_at') DateTime? get updatedAt;@JsonKey(name: 'deleted_at') DateTime? get deletedAt;@JsonKey(name: 'total_units') int? get totalUnits;@JsonKey(name: 'occupied_units') int? get occupiedUnits;@JsonKey(name: 'vacant_units') int? get vacantUnits;
 /// Create a copy of Community
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,21 @@ $CommunityCopyWith<Community> get copyWith => _$CommunityCopyWithImpl<Community>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Community&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.developmentType, developmentType) || other.developmentType == developmentType)&&(identical(other.communityType, communityType) || other.communityType == communityType)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupiedUnits, occupiedUnits) || other.occupiedUnits == occupiedUnits)&&(identical(other.vacantUnits, vacantUnits) || other.vacantUnits == vacantUnits));
+  final _this = this as Community;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Community&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.orgId, _this.orgId) || other.orgId == _this.orgId)&&(identical(other.developmentType, _this.developmentType) || other.developmentType == _this.developmentType)&&(identical(other.communityType, _this.communityType) || other.communityType == _this.communityType)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt)&&(identical(other.totalUnits, _this.totalUnits) || other.totalUnits == _this.totalUnits)&&(identical(other.occupiedUnits, _this.occupiedUnits) || other.occupiedUnits == _this.occupiedUnits)&&(identical(other.vacantUnits, _this.vacantUnits) || other.vacantUnits == _this.vacantUnits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,orgId,developmentType,communityType,name,address,description,createdAt,updatedAt,deletedAt,totalUnits,occupiedUnits,vacantUnits);
+int get hashCode {
+  final _this = this as Community;
+  return Object.hash(runtimeType,_this.id,_this.orgId,_this.developmentType,_this.communityType,_this.name,_this.address,_this.description,_this.createdAt,_this.updatedAt,_this.deletedAt,_this.totalUnits,_this.occupiedUnits,_this.vacantUnits);
+}
 
 @override
 String toString() {
-  return 'Community(id: $id, orgId: $orgId, developmentType: $developmentType, communityType: $communityType, name: $name, address: $address, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, totalUnits: $totalUnits, occupiedUnits: $occupiedUnits, vacantUnits: $vacantUnits)';
+  final _this = this as Community;
+  return 'Community(id: ${_this.id}, orgId: ${_this.orgId}, developmentType: ${_this.developmentType}, communityType: ${_this.communityType}, name: ${_this.name}, address: ${_this.address}, description: ${_this.description}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt}, totalUnits: ${_this.totalUnits}, occupiedUnits: ${_this.occupiedUnits}, vacantUnits: ${_this.vacantUnits})';
 }
 
 
@@ -67,7 +72,7 @@ class _$CommunityCopyWithImpl<$Res>
 /// Create a copy of Community
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? orgId = freezed,Object? developmentType = freezed,Object? communityType = freezed,Object? name = freezed,Object? address = freezed,Object? description = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? deletedAt = freezed,Object? totalUnits = freezed,Object? occupiedUnits = freezed,Object? vacantUnits = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Community(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,orgId: freezed == orgId ? _self.orgId : orgId // ignore: cast_nullable_to_non_nullable
 as String?,developmentType: freezed == developmentType ? _self.developmentType : developmentType // ignore: cast_nullable_to_non_nullable
@@ -235,7 +240,6 @@ class _Community implements Community {
 @override@JsonKey(name: 'created_at') final  DateTime? createdAt;
 @override@JsonKey(name: 'updated_at') final  DateTime? updatedAt;
 @override@JsonKey(name: 'deleted_at') final  DateTime? deletedAt;
-// Unit counts
 @override@JsonKey(name: 'total_units') final  int? totalUnits;
 @override@JsonKey(name: 'occupied_units') final  int? occupiedUnits;
 @override@JsonKey(name: 'vacant_units') final  int? vacantUnits;
@@ -253,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Community&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.developmentType, developmentType) || other.developmentType == developmentType)&&(identical(other.communityType, communityType) || other.communityType == communityType)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupiedUnits, occupiedUnits) || other.occupiedUnits == occupiedUnits)&&(identical(other.vacantUnits, vacantUnits) || other.vacantUnits == vacantUnits));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Community&&(identical(other.id, id) || other.id == id)&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.developmentType, developmentType) || other.developmentType == developmentType)&&(identical(other.communityType, communityType) || other.communityType == communityType)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.totalUnits, totalUnits) || other.totalUnits == totalUnits)&&(identical(other.occupiedUnits, occupiedUnits) || other.occupiedUnits == occupiedUnits)&&(identical(other.vacantUnits, vacantUnits) || other.vacantUnits == vacantUnits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,orgId,developmentType,communityType,name,address,description,createdAt,updatedAt,deletedAt,totalUnits,occupiedUnits,vacantUnits);
+int get hashCode {
+    return Object.hash(runtimeType,id,orgId,developmentType,communityType,name,address,description,createdAt,updatedAt,deletedAt,totalUnits,occupiedUnits,vacantUnits);
+}
 
 @override
 String toString() {
-  return 'Community(id: $id, orgId: $orgId, developmentType: $developmentType, communityType: $communityType, name: $name, address: $address, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, totalUnits: $totalUnits, occupiedUnits: $occupiedUnits, vacantUnits: $vacantUnits)';
+    return 'Community(id: $id, orgId: $orgId, developmentType: $developmentType, communityType: $communityType, name: $name, address: $address, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, totalUnits: $totalUnits, occupiedUnits: $occupiedUnits, vacantUnits: $vacantUnits)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'manager_response.dart';
@@ -9,6 +9,7 @@ part of 'manager_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ManagerResponseCopyWith<ManagerResponse> get copyWith => _$ManagerResponseCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ManagerResponse&&const DeepCollectionEquality().equals(other.managers, managers)&&(identical(other.totalManagers, totalManagers) || other.totalManagers == totalManagers)&&(identical(other.activeUsers, activeUsers) || other.activeUsers == activeUsers)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers));
+  final _this = this as ManagerResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ManagerResponse&&const DeepCollectionEquality().equals(other.managers, _this.managers)&&(identical(other.totalManagers, _this.totalManagers) || other.totalManagers == _this.totalManagers)&&(identical(other.activeUsers, _this.activeUsers) || other.activeUsers == _this.activeUsers)&&(identical(other.totalUsers, _this.totalUsers) || other.totalUsers == _this.totalUsers));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(managers),totalManagers,activeUsers,totalUsers);
+int get hashCode {
+  final _this = this as ManagerResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.managers),_this.totalManagers,_this.activeUsers,_this.totalUsers);
+}
 
 @override
 String toString() {
-  return 'ManagerResponse(managers: $managers, totalManagers: $totalManagers, activeUsers: $activeUsers, totalUsers: $totalUsers)';
+  final _this = this as ManagerResponse;
+  return 'ManagerResponse(managers: ${_this.managers}, totalManagers: ${_this.totalManagers}, activeUsers: ${_this.activeUsers}, totalUsers: ${_this.totalUsers})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ManagerResponseCopyWithImpl<$Res>
 /// Create a copy of ManagerResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? managers = null,Object? totalManagers = null,Object? activeUsers = null,Object? totalUsers = null,}) {
-  return _then(_self.copyWith(
+  return _then(ManagerResponse(
 managers: null == managers ? _self.managers : managers // ignore: cast_nullable_to_non_nullable
 as List<Profile>,totalManagers: null == totalManagers ? _self.totalManagers : totalManagers // ignore: cast_nullable_to_non_nullable
 as int,activeUsers: null == activeUsers ? _self.activeUsers : activeUsers // ignore: cast_nullable_to_non_nullable
@@ -212,7 +218,7 @@ return $default(_that.managers,_that.totalManagers,_that.activeUsers,_that.total
 @JsonSerializable()
 
 class _ManagerResponse implements ManagerResponse {
-  const _ManagerResponse({required final  List<Profile> managers, required this.totalManagers, required this.activeUsers, required this.totalUsers}): _managers = managers;
+  const _ManagerResponse({required  List<Profile> managers, required this.totalManagers, required this.activeUsers, required this.totalUsers}): _managers = managers;
   factory _ManagerResponse.fromJson(Map<String, dynamic> json) => _$ManagerResponseFromJson(json);
 
  final  List<Profile> _managers;
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ManagerResponse&&const DeepCollectionEquality().equals(other._managers, _managers)&&(identical(other.totalManagers, totalManagers) || other.totalManagers == totalManagers)&&(identical(other.activeUsers, activeUsers) || other.activeUsers == activeUsers)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ManagerResponse&&const DeepCollectionEquality().equals(other.managers, _managers)&&(identical(other.totalManagers, totalManagers) || other.totalManagers == totalManagers)&&(identical(other.activeUsers, activeUsers) || other.activeUsers == activeUsers)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_managers),totalManagers,activeUsers,totalUsers);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_managers),totalManagers,activeUsers,totalUsers);
+}
 
 @override
 String toString() {
-  return 'ManagerResponse(managers: $managers, totalManagers: $totalManagers, activeUsers: $activeUsers, totalUsers: $totalUsers)';
+    return 'ManagerResponse(managers: $managers, totalManagers: $totalManagers, activeUsers: $activeUsers, totalUsers: $totalUsers)';
 }
 
 

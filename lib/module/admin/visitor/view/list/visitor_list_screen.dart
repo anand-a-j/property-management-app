@@ -20,18 +20,16 @@ import '../../controller/bloc/visitor_bloc.dart';
 class VisitorListScreen extends StatefulWidget {
   const VisitorListScreen({
     super.key,
-    required this.orgId,
     this.unitId,
     this.residentId,
     this.leaseId,
-    required this.isFromResident,
+    this.hasActiveLease = false,
   });
 
-  final String orgId;
   final String? unitId;
   final String? residentId;
   final String? leaseId;
-  final bool isFromResident;
+  final bool hasActiveLease;
 
   @override
   State<VisitorListScreen> createState() => _VisitorListScreenState();
@@ -44,36 +42,41 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
     _getVisitors();
   }
 
-  bool get _hasValidResidentUnit =>
-      !widget.isFromResident || (widget.unitId?.trim().isNotEmpty ?? false);
+  String? get _effectiveResidentId =>
+      authentication.isResident
+          ? (widget.residentId ?? authentication.profile?.id)
+          : widget.residentId;
+
+  String? get _effectiveUnitId =>
+      authentication.isResident ? null : widget.unitId;
+
+  bool get _canResidentAddVisitor =>
+      widget.hasActiveLease &&
+      (widget.unitId?.trim().isNotEmpty ?? false) &&
+      (widget.leaseId?.trim().isNotEmpty ?? false) &&
+      (_effectiveResidentId?.trim().isNotEmpty ?? false);
 
   void _getVisitors() {
-    if (!_hasValidResidentUnit) return;
-
     context.read<VisitorListBloc>().add(
       GetVisitorsEvent(
-        orgId: widget.orgId,
-        unitId: widget.unitId,
-        residentId: widget.residentId,
+        orgId: authentication.profile?.orgId ?? '',
+        unitId: _effectiveUnitId,
+        residentId: _effectiveResidentId,
       ),
     );
   }
 
   void _loadMore() {
-    if (!_hasValidResidentUnit) return;
-
     context.read<VisitorListBloc>().add(
       LoadMoreVisitorsEvent(
-        orgId: widget.orgId,
-        unitId: widget.unitId,
-        residentId: widget.residentId,
+        orgId: authentication.profile?.orgId ?? '',
+        unitId: _effectiveUnitId,
+        residentId: _effectiveResidentId,
       ),
     );
   }
 
   Future<void> _refreshVisitors() async {
-    if (!_hasValidResidentUnit) return;
-
     final bloc = context.read<VisitorListBloc>();
 
     // Listen before dispatching the event to avoid missing a fast response.
@@ -83,9 +86,9 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
 
     bloc.add(
       GetVisitorsEvent(
-        orgId: widget.orgId,
-        unitId: widget.unitId,
-        residentId: widget.residentId,
+        orgId: authentication.profile?.orgId ?? '',
+        unitId: _effectiveUnitId,
+        residentId: _effectiveResidentId,
       ),
     );
 
@@ -110,14 +113,6 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(
-          title: 'Visitors',
-          leadingOnTap: () {
-            if (!widget.isFromResident) {
-              Navigator.pop(context);
-            }
-          },
-        ),
         body: BlocBuilder<VisitorListBloc, VisitorListState>(
           builder: (context, state) {
             if (state is VisitorListInitial || state is VisitorListLoading) {
@@ -132,7 +127,7 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
             }
 
             if (state is! VisitorListSuccess) {
-              return widget.isFromResident
+              return authentication.isResident
                   ? const EmptyStateView(message: 'No visitors found')
                   : const SizedBox.shrink();
             }
@@ -195,7 +190,7 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
                             //   );
                             // }
 
-                            if (widget.isFromResident) return;
+                            if (authentication.isResident) return;
 
                             MoreOptionsBottomSheet.show(
                               context: context,
@@ -220,7 +215,7 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
                                     context.push(
                                       RouterPath.addVisitor,
                                       extra: AddVisitorArgs(
-                                        isResident: widget.isFromResident,
+                                        isResident: authentication.isResident,
                                         isEdit: true,
                                         visitor: visitor,
                                       ),
@@ -256,10 +251,7 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
           },
         ),
         floatingActionButton:
-            widget.isFromResident &&
-                (widget.unitId == null ||
-                    widget.residentId == null ||
-                    widget.leaseId == null)
+            authentication.isResident && !_canResidentAddVisitor
             ? null
             : FloatingAddButton(
                 title: 'Add Visitor',
@@ -267,12 +259,14 @@ class _VisitorListScreenState extends State<VisitorListScreen> {
                   final result = await context.push<bool>(
                     '/add-visitor',
                     extra: AddVisitorArgs(
-                      isResident: widget.isFromResident,
-                      leaseId: widget.isFromResident ? widget.leaseId : null,
-                      residentId: widget.isFromResident
-                          ? widget.residentId
+                      isResident: authentication.isResident,
+                      leaseId: authentication.isResident
+                          ? widget.leaseId
                           : null,
-                      unitId: widget.isFromResident ? widget.unitId : null,
+                      residentId: authentication.isResident
+                          ? _effectiveResidentId
+                          : null,
+                      unitId: authentication.isResident ? widget.unitId : null,
                     ),
                   );
 

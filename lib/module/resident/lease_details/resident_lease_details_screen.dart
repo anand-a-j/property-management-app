@@ -82,6 +82,8 @@ class _ResidentLeaseDetailsScreenState extends State<ResidentLeaseDetailsScreen>
               children: [
                 LeaseHistoryStepper(
                   isFromResident: true,
+                  unitName: widget.leaseDetails.unitName,
+                  communityName: widget.leaseDetails.communityName,
                   lease: Lease(
                     id: widget.leaseDetails.leaseId,
                     leaseNumber: widget.leaseDetails.leaseNumber,
@@ -90,6 +92,8 @@ class _ResidentLeaseDetailsScreenState extends State<ResidentLeaseDetailsScreen>
                     startDate: widget.leaseDetails.startDate,
                     endDate: widget.leaseDetails.endDate,
                     annualRent: widget.leaseDetails.annualRent,
+                    securityDeposit: widget.leaseDetails.securityDeposit,
+                    status: widget.leaseDetails.leaseStatus,
                     paymentFrequency: PaymentFrequencyParser.fromString(
                       widget.leaseDetails.paymentFrequency,
                     ),

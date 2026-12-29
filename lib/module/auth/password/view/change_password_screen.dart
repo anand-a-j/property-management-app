@@ -40,17 +40,17 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       listener: (context, state) {
         if (state is ChangePasswordSuccess) {
           Snack.success('Password changed successfully');
+          _newPasswordController.clear();
+          _confirmPasswordController.clear();
 
-          context.pop();
+          if (context.canPop()) {
+            context.pop();
+          }
         } else if (state is ChangePasswordFailed) {
           Snack.error(state.message);
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(
-          title: 'Back',
-          leadingOnTap: () => Navigator.of(context).pop(),
-        ),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppConsts.pSide),

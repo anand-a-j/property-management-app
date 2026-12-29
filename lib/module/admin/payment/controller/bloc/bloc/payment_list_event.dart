@@ -10,19 +10,25 @@ abstract class PaymentListEvent extends Equatable {
 class FetchPaymentsEvent extends PaymentListEvent {
   final String orgId;
   final String? leaseId;
+  final String? residentId;
 
-  const FetchPaymentsEvent({required this.orgId, this.leaseId});
+  const FetchPaymentsEvent({
+    required this.orgId,
+    this.leaseId,
+    this.residentId,
+  });
 
   @override
-  List<Object?> get props => [orgId, leaseId];
+  List<Object?> get props => [orgId, leaseId, residentId];
 }
 
 class LoadMorePayments extends PaymentListEvent {
   final String orgId;
   final String? leaseId;
+  final String? residentId;
 
-  const LoadMorePayments({required this.orgId, this.leaseId});
+  const LoadMorePayments({required this.orgId, this.leaseId, this.residentId});
 
   @override
-  List<Object?> get props => [orgId, leaseId];
+  List<Object?> get props => [orgId, leaseId, residentId];
 }

@@ -107,21 +107,37 @@ class PaymentRepo {
   }
 
   // GET ALL PAYMENTS
-  // leaseId == null -> all organization payments
+  // leaseId == null && residentId == null -> all organization payments
   // leaseId != null -> payments for that lease only
+  // residentId != null -> all payments for that resident within the organization
   Future<DataResponse<List<Payment>>> getAllPayments({
     required String orgId,
     int page = 1,
     int limit = 6,
     String? leaseId,
+    String? residentId,
   }) async {
     try {
       final from = (page - 1) * limit;
       final to = from + limit - 1;
 
-      var query = _client
-          .from('payments')
-          .select('''
+      final isResidentFilter = residentId != null && residentId.isNotEmpty;
+      final selectClause = isResidentFilter
+          ? '''
+          *,
+          lease:leases!payments_lease_id_fkey!inner (
+            id,
+            resident_id,
+            deleted_at,
+            unit:units!leases_unit_id_fkey (
+              name
+            ),
+            resident:profiles!leases_resident_id_fkey (
+              name
+            )
+          )
+        '''
+          : '''
           *,
           lease:leases!payments_lease_id_fkey (
             id,
@@ -132,11 +148,19 @@ class PaymentRepo {
               name
             )
           )
-        ''')
+        ''';
+
+      var query = _client
+          .from('payments')
+          .select(selectClause)
           .eq('org_id', orgId)
           .isFilter('deleted_at', null);
 
-      if (leaseId != null && leaseId.isNotEmpty) {
+      if (isResidentFilter) {
+        query = query
+            .eq('lease.resident_id', residentId)
+            .isFilter('lease.deleted_at', null);
+      } else if (leaseId != null && leaseId.isNotEmpty) {
         query = query.eq('lease_id', leaseId);
       }
 

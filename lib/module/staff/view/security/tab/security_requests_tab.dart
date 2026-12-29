@@ -35,8 +35,8 @@ class _SecurityRequestsTabState extends State<SecurityRequestsTab> {
   Widget build(BuildContext context) {
     return BlocListener<LeaseMovementBloc, LeaseMovementState>(
       listener: (context, state) {
-        if (state is LeaseMovementSuccess) {
-          Snack.success("Updated successfully");
+        if (state is LeaseMovementActionSuccess) {
+          Snack.success(state.message);
           _fetchMovements();
         } else if (state is LeaseMovementFailed) {
           Snack.error(state.message);

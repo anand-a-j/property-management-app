@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'create_visitor.dart';
@@ -9,19 +9,14 @@ part of 'create_visitor.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$CreateVisitor {
 
-@JsonKey(name: 'org_id') String get orgId; String get name; String? get phone; String get status;// Visit schedule
-@JsonKey(name: 'visit_start_at') DateTime? get visitStartAt;@JsonKey(name: 'visit_end_at') DateTime? get visitEndAt;@JsonKey(name: 'checked_in_at') DateTime? get checkedInAt;@JsonKey(name: 'checked_out_at') DateTime? get checkedOutAt;// Visit classification
-@JsonKey(name: 'visit_type') String get visitType; String? get purpose;// Associations
-@JsonKey(name: 'unit_id') String? get unitId;@JsonKey(name: 'resident_id') String? get residentId;@JsonKey(name: 'lease_id') String? get leaseId;// Parking and optional document
-@JsonKey(name: 'parking_required') bool get parkingRequired;// @JsonKey(name: 'document_id') String? documentId,
-// Creator
-@JsonKey(name: 'created_by') String get createdBy;
+@JsonKey(name: 'org_id') String get orgId; String get name; String? get phone; String get status;@JsonKey(name: 'visit_start_at') DateTime? get visitStartAt;@JsonKey(name: 'visit_end_at') DateTime? get visitEndAt;@JsonKey(name: 'checked_in_at') DateTime? get checkedInAt;@JsonKey(name: 'checked_out_at') DateTime? get checkedOutAt;@JsonKey(name: 'visit_type') String get visitType; String? get purpose;@JsonKey(name: 'unit_id') String? get unitId;@JsonKey(name: 'resident_id') String? get residentId;@JsonKey(name: 'lease_id') String? get leaseId;@JsonKey(name: 'parking_required') bool get parkingRequired;@JsonKey(name: 'created_by') String get createdBy;
 /// Create a copy of CreateVisitor
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,16 +29,21 @@ $CreateVisitorCopyWith<CreateVisitor> get copyWith => _$CreateVisitorCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateVisitor&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.status, status) || other.status == status)&&(identical(other.visitStartAt, visitStartAt) || other.visitStartAt == visitStartAt)&&(identical(other.visitEndAt, visitEndAt) || other.visitEndAt == visitEndAt)&&(identical(other.checkedInAt, checkedInAt) || other.checkedInAt == checkedInAt)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.visitType, visitType) || other.visitType == visitType)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.parkingRequired, parkingRequired) || other.parkingRequired == parkingRequired)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy));
+  final _this = this as CreateVisitor;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateVisitor&&(identical(other.orgId, _this.orgId) || other.orgId == _this.orgId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.visitStartAt, _this.visitStartAt) || other.visitStartAt == _this.visitStartAt)&&(identical(other.visitEndAt, _this.visitEndAt) || other.visitEndAt == _this.visitEndAt)&&(identical(other.checkedInAt, _this.checkedInAt) || other.checkedInAt == _this.checkedInAt)&&(identical(other.checkedOutAt, _this.checkedOutAt) || other.checkedOutAt == _this.checkedOutAt)&&(identical(other.visitType, _this.visitType) || other.visitType == _this.visitType)&&(identical(other.purpose, _this.purpose) || other.purpose == _this.purpose)&&(identical(other.unitId, _this.unitId) || other.unitId == _this.unitId)&&(identical(other.residentId, _this.residentId) || other.residentId == _this.residentId)&&(identical(other.leaseId, _this.leaseId) || other.leaseId == _this.leaseId)&&(identical(other.parkingRequired, _this.parkingRequired) || other.parkingRequired == _this.parkingRequired)&&(identical(other.createdBy, _this.createdBy) || other.createdBy == _this.createdBy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orgId,name,phone,status,visitStartAt,visitEndAt,checkedInAt,checkedOutAt,visitType,purpose,unitId,residentId,leaseId,parkingRequired,createdBy);
+int get hashCode {
+  final _this = this as CreateVisitor;
+  return Object.hash(runtimeType,_this.orgId,_this.name,_this.phone,_this.status,_this.visitStartAt,_this.visitEndAt,_this.checkedInAt,_this.checkedOutAt,_this.visitType,_this.purpose,_this.unitId,_this.residentId,_this.leaseId,_this.parkingRequired,_this.createdBy);
+}
 
 @override
 String toString() {
-  return 'CreateVisitor(orgId: $orgId, name: $name, phone: $phone, status: $status, visitStartAt: $visitStartAt, visitEndAt: $visitEndAt, checkedInAt: $checkedInAt, checkedOutAt: $checkedOutAt, visitType: $visitType, purpose: $purpose, unitId: $unitId, residentId: $residentId, leaseId: $leaseId, parkingRequired: $parkingRequired, createdBy: $createdBy)';
+  final _this = this as CreateVisitor;
+  return 'CreateVisitor(orgId: ${_this.orgId}, name: ${_this.name}, phone: ${_this.phone}, status: ${_this.status}, visitStartAt: ${_this.visitStartAt}, visitEndAt: ${_this.visitEndAt}, checkedInAt: ${_this.checkedInAt}, checkedOutAt: ${_this.checkedOutAt}, visitType: ${_this.visitType}, purpose: ${_this.purpose}, unitId: ${_this.unitId}, residentId: ${_this.residentId}, leaseId: ${_this.leaseId}, parkingRequired: ${_this.parkingRequired}, createdBy: ${_this.createdBy})';
 }
 
 
@@ -72,7 +72,7 @@ class _$CreateVisitorCopyWithImpl<$Res>
 /// Create a copy of CreateVisitor
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? orgId = null,Object? name = null,Object? phone = freezed,Object? status = null,Object? visitStartAt = freezed,Object? visitEndAt = freezed,Object? checkedInAt = freezed,Object? checkedOutAt = freezed,Object? visitType = null,Object? purpose = freezed,Object? unitId = freezed,Object? residentId = freezed,Object? leaseId = freezed,Object? parkingRequired = null,Object? createdBy = null,}) {
-  return _then(_self.copyWith(
+  return _then(CreateVisitor(
 orgId: null == orgId ? _self.orgId : orgId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
@@ -236,22 +236,16 @@ class _CreateVisitor implements CreateVisitor {
 @override final  String name;
 @override final  String? phone;
 @override final  String status;
-// Visit schedule
 @override@JsonKey(name: 'visit_start_at') final  DateTime? visitStartAt;
 @override@JsonKey(name: 'visit_end_at') final  DateTime? visitEndAt;
 @override@JsonKey(name: 'checked_in_at') final  DateTime? checkedInAt;
 @override@JsonKey(name: 'checked_out_at') final  DateTime? checkedOutAt;
-// Visit classification
 @override@JsonKey(name: 'visit_type') final  String visitType;
 @override final  String? purpose;
-// Associations
 @override@JsonKey(name: 'unit_id') final  String? unitId;
 @override@JsonKey(name: 'resident_id') final  String? residentId;
 @override@JsonKey(name: 'lease_id') final  String? leaseId;
-// Parking and optional document
 @override@JsonKey(name: 'parking_required') final  bool parkingRequired;
-// @JsonKey(name: 'document_id') String? documentId,
-// Creator
 @override@JsonKey(name: 'created_by') final  String createdBy;
 
 /// Create a copy of CreateVisitor
@@ -267,16 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateVisitor&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.status, status) || other.status == status)&&(identical(other.visitStartAt, visitStartAt) || other.visitStartAt == visitStartAt)&&(identical(other.visitEndAt, visitEndAt) || other.visitEndAt == visitEndAt)&&(identical(other.checkedInAt, checkedInAt) || other.checkedInAt == checkedInAt)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.visitType, visitType) || other.visitType == visitType)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.parkingRequired, parkingRequired) || other.parkingRequired == parkingRequired)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateVisitor&&(identical(other.orgId, orgId) || other.orgId == orgId)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.status, status) || other.status == status)&&(identical(other.visitStartAt, visitStartAt) || other.visitStartAt == visitStartAt)&&(identical(other.visitEndAt, visitEndAt) || other.visitEndAt == visitEndAt)&&(identical(other.checkedInAt, checkedInAt) || other.checkedInAt == checkedInAt)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.visitType, visitType) || other.visitType == visitType)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.unitId, unitId) || other.unitId == unitId)&&(identical(other.residentId, residentId) || other.residentId == residentId)&&(identical(other.leaseId, leaseId) || other.leaseId == leaseId)&&(identical(other.parkingRequired, parkingRequired) || other.parkingRequired == parkingRequired)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orgId,name,phone,status,visitStartAt,visitEndAt,checkedInAt,checkedOutAt,visitType,purpose,unitId,residentId,leaseId,parkingRequired,createdBy);
+int get hashCode {
+    return Object.hash(runtimeType,orgId,name,phone,status,visitStartAt,visitEndAt,checkedInAt,checkedOutAt,visitType,purpose,unitId,residentId,leaseId,parkingRequired,createdBy);
+}
 
 @override
 String toString() {
-  return 'CreateVisitor(orgId: $orgId, name: $name, phone: $phone, status: $status, visitStartAt: $visitStartAt, visitEndAt: $visitEndAt, checkedInAt: $checkedInAt, checkedOutAt: $checkedOutAt, visitType: $visitType, purpose: $purpose, unitId: $unitId, residentId: $residentId, leaseId: $leaseId, parkingRequired: $parkingRequired, createdBy: $createdBy)';
+    return 'CreateVisitor(orgId: $orgId, name: $name, phone: $phone, status: $status, visitStartAt: $visitStartAt, visitEndAt: $visitEndAt, checkedInAt: $checkedInAt, checkedOutAt: $checkedOutAt, visitType: $visitType, purpose: $purpose, unitId: $unitId, residentId: $residentId, leaseId: $leaseId, parkingRequired: $parkingRequired, createdBy: $createdBy)';
 }
 
 

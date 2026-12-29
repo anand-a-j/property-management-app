@@ -97,7 +97,6 @@ class _CommunityListScreenState extends State<CommunityListScreen> {
         }
       },
       child: Scaffold(
-        appBar: const CustomAppBar(title: 'Communities'),
         body: Column(
           children: [
             SearchTextField(

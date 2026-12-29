@@ -34,6 +34,7 @@ class _ResidentMaintenanceTabState extends State<ResidentMaintenanceTab> {
       GetMaintenanceListEvent(
         orgId: authentication.profile?.orgId ?? '',
         unitId: widget.unitId,
+        createdBy: authentication.profile?.id,
       ),
     );
   }

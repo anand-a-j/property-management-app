@@ -64,7 +64,7 @@ class NoActiveLeaseCard extends StatelessWidget {
             },
             builder: (context, state) {
               return CustomButton(
-                label: 'Assign Existing Lease',
+                label: 'Assign & Invite Tenant',
                 isLoading: state is LeaseAssignLoading,
                 onPressed: () async {
                   final lease = await context.push<Lease>(

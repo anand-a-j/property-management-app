@@ -132,9 +132,9 @@ class _ResidentListScreenState extends State<ResidentListScreen> {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(
-          title: widget.isSelectionMode ? 'Select Resident' : 'Residents',
-        ),
+        appBar: widget.isSelectionMode
+            ? CustomAppBar(title: 'Select Resident')
+            : null,
         body: Column(
           children: [
             SearchTextField(

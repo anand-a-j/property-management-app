@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:naseem/core/enum/user_role.dart';
 import 'package:naseem/module/admin/visitor/view/list/visitor_list_screen.dart';
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
+import 'package:naseem/module/auth/password/view/change_password_screen.dart';
 import 'package:naseem/module/resident/home/view/resident_dashboard_screen.dart';
 
 import '../../../../core/bloc/cubit/app_cubit.dart';
 import '../../../../core/core.dart';
+import '../../../../core/widgets/drawer/app_drawer.dart';
+import '../../../../core/widgets/drawer/drawer_appbar.dart';
+import '../../../admin/maintainence/view/list/maintenance_list_screen.dart';
 import '../../../admin/payment/view/screen/list/payment_list_screen.dart';
-import '../../../admin/settings/view/settings_screen.dart';
-import 'widgets/resident_home_nav_bar.dart';
 
 class ResidentHomeScreen extends StatefulWidget {
   const ResidentHomeScreen({super.key});
@@ -20,17 +23,16 @@ class ResidentHomeScreen extends StatefulWidget {
 
 class _ResidentHomeScreenState extends State<ResidentHomeScreen> {
   late final PageController _pageController;
-  late final AppCubit _appCubit;
 
   @override
   void initState() {
     super.initState();
-
-    _appCubit = context.read<AppCubit>();
-
-    _pageController = PageController(
-      initialPage: _appCubit.state.residentDashIndex,
-    );
+    _pageController = PageController(initialPage: 0);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<AppCubit>().resetDrawerForRole(UserRole.resident);
+      }
+    });
   }
 
   @override
@@ -40,91 +42,101 @@ class _ResidentHomeScreenState extends State<ResidentHomeScreen> {
   }
 
   void _onIndexChanged(int newIndex) {
-    final currentIndex = _appCubit.state.residentDashIndex;
-
-    _appCubit.setResidentDashIndex(newIndex);
-
-    if ((newIndex - currentIndex).abs() == 1) {
-      _pageController.animateToPage(
-        newIndex,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    } else {
-      _pageController.jumpToPage(newIndex);
-    }
+    _pageController.jumpToPage(newIndex);
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentIndex = context.select<AppCubit, int>(
-      (cubit) => cubit.state.residentDashIndex,
-    );
-
-    final orgId = authentication.profile?.orgId ?? "";
-    final appCubit = context.read<AppCubit>().state;
+    final appState = context.watch<AppCubit>().state;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
 
-        if (currentIndex != 0) {
-          _onIndexChanged(0);
-        } else {
-          return CustomDialog.confirmationDialog(
-            context: context,
-            title: 'Exit',
-            subTitle: 'Are you sure you want to exit the app?',
-            cancelTitle: 'No',
-            sumbitTitle: 'Yes',
-            cancelOnTap: () {
-              Navigator.pop(context);
-            },
-            sumbitOnTap: () {
-              Navigator.pop(context);
-              SystemNavigator.pop();
-            },
-          );
-        }
+        CustomDialog.confirmationDialog(
+          context: context,
+          title: 'Exit',
+          subTitle: 'Are you sure you want to exit the app?',
+          cancelTitle: 'No',
+          sumbitTitle: 'Yes',
+          cancelOnTap: () {
+            Navigator.pop(context);
+          },
+          sumbitOnTap: () {
+            Navigator.pop(context);
+            SystemNavigator.pop();
+          },
+        );
       },
       child: ColoredBox(
         color: context.onPrimary,
         child: SafeArea(
           child: Scaffold(
+            drawerEnableOpenDragGesture: true,
+            appBar: const DrawerAppBar(),
+            drawer: AppDrawer(onSelect: _onDrawerSelect),
             body: PageView(
               controller: _pageController,
               physics: const NeverScrollableScrollPhysics(),
               allowImplicitScrolling: false,
               children: [
-                ResidentDashboardScreen(),
+                const ResidentDashboardScreen(),
+
                 VisitorListScreen(
-                  orgId: orgId,
-                  isFromResident: true,
                   residentId: authentication.profile?.id,
-                  unitId: appCubit.unitId,
-                  leaseId: appCubit.leaseId,
+                  unitId: appState.unitId,
+                  leaseId: appState.leaseId,
+                  hasActiveLease: appState.hasActiveLease,
                 ),
-                // MaintenanceListScreen(
-                //   isFromResident: true,
-                //   unitId: appCubit.unitId,
-                // ),
-                PaymentListScreen(
+
+                const PaymentListScreen(
                   isFromResident: true,
-                  leaseId: appCubit.leaseId,
+                  leaseId: null,
                 ),
-                SettingsScreen(isFromResident: true),
+
+                const MaintenanceListScreen(
+                  isFromResident: true,
+                  unitId: null,
+                ),
+
+                const ChangePasswordScreen(),
               ],
-            ),
-            bottomNavigationBar: SafeArea(
-              child: ResidentHomeNav(
-                selectedIndex: currentIndex,
-                onDestinationChange: _onIndexChanged,
-              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  void _onDrawerSelect(String key) {
+    final appCubit = context.read<AppCubit>();
+
+    switch (key) {
+      case 'home':
+        appCubit.selectDrawerItem(key: key, title: 'Home');
+        _onIndexChanged(0);
+        break;
+
+      case 'visitors':
+        appCubit.selectDrawerItem(key: key, title: 'Visitors');
+        _onIndexChanged(1);
+        break;
+
+      case 'payments':
+        appCubit.selectDrawerItem(key: key, title: 'Payments');
+        _onIndexChanged(2);
+        break;
+
+      case 'maintenance':
+        appCubit.selectDrawerItem(key: key, title: 'Maintenance');
+        _onIndexChanged(3);
+        break;
+
+      case 'change_password':
+        appCubit.selectDrawerItem(key: key, title: 'Change Password');
+        _onIndexChanged(4);
+        break;
+    }
   }
 }

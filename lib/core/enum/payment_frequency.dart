@@ -15,6 +15,22 @@ enum PaymentFrequency {
 }
 
 extension PaymentFrequencyLabel on PaymentFrequency {
+  String get value {
+    switch (this) {
+      case PaymentFrequency.monthly:
+        return 'monthly';
+
+      case PaymentFrequency.quarterly:
+        return 'quarterly';
+
+      case PaymentFrequency.semiAnnual:
+        return 'semi_annual';
+
+      case PaymentFrequency.annual:
+        return 'annual';
+    }
+  }
+
   String get label {
     switch (this) {
       case PaymentFrequency.monthly:

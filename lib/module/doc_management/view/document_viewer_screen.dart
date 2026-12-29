@@ -18,15 +18,19 @@ class DocumentViewerScreen extends StatefulWidget {
 class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
   late Future<Uint8List> _documentFuture;
 
-  String get _extension =>
-      widget.path.split('?').first.split('.').last.toLowerCase();
+  String get _extension {
+    final cleanPath = Uri.parse(widget.path).path;
+    return cleanPath.split('.').last.toLowerCase();
+  }
 
   bool get _isPdf => _extension == 'pdf';
+
+  bool get _isImage =>
+      ['jpg', 'jpeg', 'png', 'webp', 'gif'].contains(_extension);
 
   @override
   void initState() {
     super.initState();
-    log("doc path : ${widget.path}");
     _loadDocument();
   }
 
@@ -35,12 +39,16 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
   }
 
   Future<Uint8List> _downloadDocument() async {
-    // Replace with your actual Supabase Storage bucket.
-    final bytes = await Supabase.instance.client.storage
-        .from('documents')
-        .download(widget.path);
+    final filePath = widget.path.startsWith('documents/')
+        ? widget.path.substring('documents/'.length)
+        : widget.path;
 
-    return bytes;
+    log('Bucket: documents');
+    log('File path: $filePath');
+
+    return await Supabase.instance.client.storage
+        .from('documents')
+        .download(filePath);
   }
 
   void _retry() {
@@ -61,10 +69,11 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
           }
 
           if (snapshot.hasError) {
+            log("error : ${snapshot.error.toString()}");
             return ErrorStateView(retryOnTap: _retry);
           }
 
-          if (!snapshot.hasData) {
+          if (!snapshot.hasData || snapshot.data!.isEmpty) {
             return const Center(child: Text('Document not found'));
           }
 
@@ -74,7 +83,7 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
             return PdfViewer.data(bytes, sourceName: widget.path);
           }
 
-          if (['jpg', 'jpeg', 'png'].contains(_extension)) {
+          if (_isImage) {
             return InteractiveViewer(
               minScale: 0.5,
               maxScale: 5,
@@ -83,14 +92,16 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen> {
                   bytes,
                   fit: BoxFit.contain,
                   errorBuilder: (_, _, _) {
-                    return const Text('Unable to display image');
+                    return const Center(child: Text('Unable to display image'));
                   },
                 ),
               ),
             );
           }
 
-          return const Center(child: Text('Unsupported document format'));
+          return Center(
+            child: Text('Unsupported document format: $_extension'),
+          );
         },
       ),
     );

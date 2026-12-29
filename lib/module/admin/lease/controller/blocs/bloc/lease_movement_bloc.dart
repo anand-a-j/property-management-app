@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../model/lease_movement.dart';
 import '../../repo/lease_movement_repo.dart';
@@ -14,37 +13,15 @@ class LeaseMovementBloc extends Bloc<LeaseMovementEvent, LeaseMovementState> {
   LeaseMovementBloc({required LeaseMovementRepo repository})
     : _repository = repository,
       super(const LeaseMovementInitial()) {
-    on<CreateMovementEvent>(_onCreateMovement);
     on<FetchMovementsEvent>(_onFetchMovements);
     on<FetchMovementByIdEvent>(_onFetchMovementById);
-    on<ApproveMovementByManagerEvent>(_onApproveByManager);
-    on<RejectMovementByManagerEvent>(_onRejectByManager);
-    on<RejectMovementBySecurityEvent>(_onRejectBySecurity);
+    on<ApproveOnboardingByManagerEvent>(_onApproveOnboardingByManager);
+    on<RejectOnboardingByManagerEvent>(_onRejectOnboardingByManager);
+    on<CreateMoveOutEvent>(_onCreateMoveOut);
+    on<ApproveMoveOutByManagerEvent>(_onApproveMoveOutByManager);
     on<CompleteMovementBySecurityEvent>(_onCompleteBySecurity);
-  }
-
-  Future<void> _onCreateMovement(
-    CreateMovementEvent event,
-    Emitter<LeaseMovementState> emit,
-  ) async {
-    emit(const LeaseMovementLoading());
-
-    final response = await _repository.createMovement(
-      leaseId: event.leaseId.trim(),
-      movementType: event.movementType.trim(),
-      requestedBy: event.requestedBy.trim(),
-    );
-
-    if (response.hasData) {
-      emit(
-        LeaseMovementSuccess<LeaseMovement>(
-          data: response.data!,
-          message: 'Movement request created successfully',
-        ),
-      );
-    } else {
-      emit(LeaseMovementFailed(message: response.error.toString()));
-    }
+    on<CompleteMoveInByManagerEvent>(_onCompleteMoveInByManager);
+    on<RejectMovementBySecurityEvent>(_onRejectBySecurity);
   }
 
   Future<void> _onFetchMovements(
@@ -58,9 +35,13 @@ class LeaseMovementBloc extends Bloc<LeaseMovementEvent, LeaseMovementState> {
     );
 
     if (response.hasData) {
-      emit(LeaseMovementSuccess<List<LeaseMovement>>(data: response.data!));
+      emit(LeaseMovementsLoaded(movements: response.data!));
     } else {
-      emit(LeaseMovementFailed(message: response.error.toString()));
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to load lease movements',
+        ),
+      );
     }
   }
 
@@ -75,78 +56,118 @@ class LeaseMovementBloc extends Bloc<LeaseMovementEvent, LeaseMovementState> {
     );
 
     if (response.hasData) {
-      emit(LeaseMovementSuccess<LeaseMovement>(data: response.data!));
-    } else {
-      emit(LeaseMovementFailed(message: response.error.toString()));
-    }
-  }
-
-  Future<void> _onApproveByManager(
-    ApproveMovementByManagerEvent event,
-    Emitter<LeaseMovementState> emit,
-  ) async {
-    emit(const LeaseMovementLoading());
-
-    final response = await _repository.approveByManager(
-      movementId: event.movementId.trim(),
-      managerId: event.managerId.trim(),
-    );
-
-    if (response.hasError) {
-      emit(LeaseMovementFailed(message: response.error.toString()));
+      emit(LeaseMovementDetailLoaded(movement: response.data!));
     } else {
       emit(
-        const LeaseMovementSuccess<void>(
-          data: null,
-          message: 'Movement approved by manager',
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to load movement details',
         ),
       );
     }
   }
 
-  Future<void> _onRejectByManager(
-    RejectMovementByManagerEvent event,
+  Future<void> _onApproveOnboardingByManager(
+    ApproveOnboardingByManagerEvent event,
     Emitter<LeaseMovementState> emit,
   ) async {
-    emit(const LeaseMovementLoading());
+    emit(const LeaseMovementActionLoading());
 
-    final response = await _repository.rejectByManager(
+    final response = await _repository.approveOnboardingByManager(
       movementId: event.movementId.trim(),
       managerId: event.managerId.trim(),
-      reason: event.reason.trim(),
     );
 
     if (response.hasError) {
-      emit(LeaseMovementFailed(message: response.error.toString()));
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to approve onboarding',
+        ),
+      );
     } else {
       emit(
-        const LeaseMovementSuccess<void>(
-          data: null,
-          message: 'Movement rejected by manager',
+        const LeaseMovementActionSuccess(
+          message:
+              'Onboarding approved. Lease is now active and payment schedule has been generated.',
         ),
       );
     }
   }
 
-  Future<void> _onRejectBySecurity(
-    RejectMovementBySecurityEvent event,
+  Future<void> _onRejectOnboardingByManager(
+    RejectOnboardingByManagerEvent event,
     Emitter<LeaseMovementState> emit,
   ) async {
-    emit(const LeaseMovementLoading());
+    emit(const LeaseMovementActionLoading());
 
-    final response = await _repository.rejectBySecurity(
+    final response = await _repository.rejectOnboardingByManager(
       movementId: event.movementId.trim(),
-      securityId: event.securityId.trim(),
+      leaseId: event.leaseId.trim(),
+      managerId: event.managerId.trim(),
       reason: event.reason.trim(),
     );
 
     if (response.hasError) {
-      emit(LeaseMovementFailed(message: response.error.toString()));
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to reject onboarding',
+        ),
+      );
     } else {
       emit(
-        const LeaseMovementSuccess<void>(
-          data: null,
-          message: 'Movement rejected by security',
+        const LeaseMovementActionSuccess(
+          message: 'Changes requested. Tenant has been notified.',
+        ),
+      );
+    }
+  }
+
+  Future<void> _onCreateMoveOut(
+    CreateMoveOutEvent event,
+    Emitter<LeaseMovementState> emit,
+  ) async {
+    emit(const LeaseMovementActionLoading());
+
+    final response = await _repository.createMoveOutRequest(
+      leaseId: event.leaseId.trim(),
+      requestedBy: event.requestedBy.trim(),
+    );
+
+    if (response.hasData) {
+      emit(
+        const LeaseMovementActionSuccess(
+          message: 'Move-out request submitted successfully',
+        ),
+      );
+    } else {
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to create move-out request',
+        ),
+      );
+    }
+  }
+
+  Future<void> _onApproveMoveOutByManager(
+    ApproveMoveOutByManagerEvent event,
+    Emitter<LeaseMovementState> emit,
+  ) async {
+    emit(const LeaseMovementActionLoading());
+
+    final response = await _repository.approveMoveOutByManager(
+      movementId: event.movementId.trim(),
+      managerId: event.managerId.trim(),
+    );
+
+    if (response.hasError) {
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to approve move-out',
+        ),
+      );
+    } else {
+      emit(
+        const LeaseMovementActionSuccess(
+          message: 'Move-out approved by manager',
         ),
       );
     }
@@ -156,7 +177,7 @@ class LeaseMovementBloc extends Bloc<LeaseMovementEvent, LeaseMovementState> {
     CompleteMovementBySecurityEvent event,
     Emitter<LeaseMovementState> emit,
   ) async {
-    emit(const LeaseMovementLoading());
+    emit(const LeaseMovementActionLoading());
 
     final response = await _repository.completeBySecurity(
       movementId: event.movementId.trim(),
@@ -164,12 +185,69 @@ class LeaseMovementBloc extends Bloc<LeaseMovementEvent, LeaseMovementState> {
     );
 
     if (response.hasError) {
-      emit(LeaseMovementFailed(message: response.error.toString()));
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to approve security check-in',
+        ),
+      );
     } else {
       emit(
-        const LeaseMovementSuccess<void>(
-          data: null,
-          message: 'Movement completed successfully',
+        const LeaseMovementActionSuccess(
+          message:
+              'Security check-in approved. Pending final manager approval to complete move-in.',
+        ),
+      );
+    }
+  }
+
+  Future<void> _onCompleteMoveInByManager(
+    CompleteMoveInByManagerEvent event,
+    Emitter<LeaseMovementState> emit,
+  ) async {
+    emit(const LeaseMovementActionLoading());
+
+    final response = await _repository.completeMoveInByManager(
+      movementId: event.movementId.trim(),
+      managerId: event.managerId.trim(),
+    );
+
+    if (response.hasError) {
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to complete move-in',
+        ),
+      );
+    } else {
+      emit(
+        const LeaseMovementActionSuccess(
+          message: 'Move-in approved and completed by manager.',
+        ),
+      );
+    }
+  }
+
+  Future<void> _onRejectBySecurity(
+    RejectMovementBySecurityEvent event,
+    Emitter<LeaseMovementState> emit,
+  ) async {
+    emit(const LeaseMovementActionLoading());
+
+    final response = await _repository.rejectBySecurity(
+      movementId: event.movementId.trim(),
+      securityId: event.securityId.trim(),
+      reason: event.reason.trim(),
+    );
+
+    if (response.hasError) {
+      emit(
+        LeaseMovementFailed(
+          message: response.error ?? 'Failed to reject movement',
+        ),
+      );
+    } else {
+      emit(
+        const LeaseMovementActionSuccess(
+          message: 'Movement rejected by security',
         ),
       );
     }

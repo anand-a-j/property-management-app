@@ -46,6 +46,9 @@ class AuthService {
   /// Current user role
   UserRole? get role => _profile?.role;
 
+  /// Whether user is a resident
+  bool get isResident => role == UserRole.resident;
+
   /// Current user ID
   String? get userId => _profile?.id;
 
@@ -157,8 +160,6 @@ class AuthService {
       password: password,
       name: name,
       phone: phone,
-
-
     );
 
     if (response.error != null) {

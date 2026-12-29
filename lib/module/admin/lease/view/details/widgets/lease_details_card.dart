@@ -6,6 +6,7 @@ import 'package:naseem/module/admin/lease/model/lease.dart';
 import 'package:naseem/module/admin/unit/model/unit.dart';
 
 import '../../../../../../core/core.dart';
+import '../../../../../doc_management/view/document_viewer_screen.dart';
 
 class LeaseDetailsCard extends StatefulWidget {
   const LeaseDetailsCard({
@@ -40,8 +41,22 @@ class _LeaseDetailsCardState extends State<LeaseDetailsCard> {
     });
   }
 
+  void _openLeaseDocument() {
+    final path = widget.lease.leaseUrl;
+
+    if (path == null || path.isEmpty) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => DocumentViewerScreen(path: path)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final hasLeaseDocument =
+        widget.lease.leaseUrl != null && widget.lease.leaseUrl!.isNotEmpty;
+
     return Container(
       margin: const EdgeInsets.symmetric(
         vertical: 10,
@@ -99,6 +114,41 @@ class _LeaseDetailsCardState extends State<LeaseDetailsCard> {
                           )
                         : const SizedBox.shrink(),
                   ),
+
+                  if (hasLeaseDocument) ...[
+                    const SizedBox(height: AppConsts.pSmall),
+
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: GestureDetector(
+                        onTap: _openLeaseDocument,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 6,
+                            horizontal: 8,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 5,
+                            children: [
+                              Icon(
+                                Icons.description_outlined,
+                                size: 18,
+                                color: context.primary,
+                              ),
+                              Text(
+                                'View Lease Document',
+                                style: context.bodyMedium?.copyWith(
+                                  color: context.primary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
 
                   const SizedBox(height: AppConsts.pSmall),
 

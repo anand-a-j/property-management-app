@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:naseem/core/core.dart';
+import 'package:naseem/core/utils/lease_lifecycle_helper.dart';
 import 'package:naseem/core/utils/string_utils.dart';
-import 'package:naseem/core/widgets/status_tag.dart';
 import 'package:naseem/module/admin/lease/model/lease.dart';
 
 class CurrentResidentCard extends StatelessWidget {
@@ -11,16 +12,52 @@ class CurrentResidentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showExpiryWarning = lease.isWithinRenewalWindow;
+
     return Container(
       padding: const EdgeInsets.only(left: 8, right: 8, top: 12, bottom: 12),
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.surface, width: 1),
+        border: Border.all(
+          color: showExpiryWarning
+              ? context.error.withValues(alpha: 0.6)
+              : context.surface,
+          width: 1,
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (showExpiryWarning)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: context.error.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(AppConsts.rMicro),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    size: 18,
+                    color: context.error,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${LeaseLifecycleHelper.expiryWarningText(lease.endDate)} (${DateFormat('d MMM yyyy').format(lease.endDate)}) · Renewal action needed',
+                      style: context.bodySmall?.copyWith(
+                        color: context.error,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppConsts.pSide,

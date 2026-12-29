@@ -21,6 +21,18 @@ abstract class ProfileDetails with _$ProfileDetails {
     @HiveField(5) @JsonKey(name: 'created_at') DateTime? createdAt,
 
     @HiveField(6) @JsonKey(name: 'updated_at') DateTime? updatedAt,
+
+    @HiveField(7)
+    @JsonKey(name: 'emirates_id_doc_path')
+    String? emiratesIdDocPath,
+
+    @HiveField(8) @JsonKey(name: 'passport_doc_path') String? passportDocPath,
+
+    @HiveField(9) @JsonKey(name: 'visa_doc_path') String? visaDocPath,
+
+    @HiveField(10)
+    @JsonKey(name: 'invite_accepted_at')
+    DateTime? inviteAcceptedAt,
   }) = _ProfileDetails;
 
   factory ProfileDetails.fromJson(Map<String, dynamic> json) =>

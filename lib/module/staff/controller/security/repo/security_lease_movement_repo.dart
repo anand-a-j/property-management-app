@@ -10,16 +10,24 @@ class SecurityLeaseMovementRepo {
   Future<DataResponse<List<SecurityLeaseMovement>>>
   fetchSecurityLeaseMovements({required String orgId}) async {
     try {
+      // Show approved move-outs and approved move-ins where tenant has
+      // submitted vehicles / access cards / preferred move-in date & time.
       final data = await _client
           .from('security_lease_movements_view')
           .select()
           .eq('org_id', orgId)
-          .eq('status', 'pending_security')
+          .eq('status', 'approved')
+          .or('movement_type.eq.move_out,move_in_details_submitted_at.not.is.null')
+          .order('preferred_move_in_at', ascending: true, nullsFirst: false)
           .order('requested_at', ascending: false)
-          .limit(15);
+          .limit(30);
 
       final movements = (data as List)
-          .map((e) => SecurityLeaseMovement.fromJson(e as Map<String, dynamic>))
+          .map(
+            (e) => SecurityLeaseMovement.fromJson(
+              Map<String, dynamic>.from(e as Map),
+            ),
+          )
           .toList();
 
       return DataResponse(data: movements);

@@ -7,21 +7,6 @@ abstract class LeaseMovementEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class CreateMovementEvent extends LeaseMovementEvent {
-  final String leaseId;
-  final String movementType;
-  final String requestedBy;
-
-  const CreateMovementEvent({
-    required this.leaseId,
-    required this.movementType,
-    required this.requestedBy,
-  });
-
-  @override
-  List<Object?> get props => [leaseId, movementType, requestedBy];
-}
-
 class FetchMovementsEvent extends LeaseMovementEvent {
   final String leaseId;
 
@@ -40,11 +25,11 @@ class FetchMovementByIdEvent extends LeaseMovementEvent {
   List<Object?> get props => [movementId];
 }
 
-class ApproveMovementByManagerEvent extends LeaseMovementEvent {
+class ApproveOnboardingByManagerEvent extends LeaseMovementEvent {
   final String movementId;
   final String managerId;
 
-  const ApproveMovementByManagerEvent({
+  const ApproveOnboardingByManagerEvent({
     required this.movementId,
     required this.managerId,
   });
@@ -53,19 +38,73 @@ class ApproveMovementByManagerEvent extends LeaseMovementEvent {
   List<Object?> get props => [movementId, managerId];
 }
 
-class RejectMovementByManagerEvent extends LeaseMovementEvent {
+class RejectOnboardingByManagerEvent extends LeaseMovementEvent {
   final String movementId;
+  final String leaseId;
   final String managerId;
   final String reason;
 
-  const RejectMovementByManagerEvent({
+  const RejectOnboardingByManagerEvent({
     required this.movementId,
+    required this.leaseId,
     required this.managerId,
     required this.reason,
   });
 
   @override
-  List<Object?> get props => [movementId, managerId, reason];
+  List<Object?> get props => [movementId, leaseId, managerId, reason];
+}
+
+class CreateMoveOutEvent extends LeaseMovementEvent {
+  final String leaseId;
+  final String requestedBy;
+
+  const CreateMoveOutEvent({
+    required this.leaseId,
+    required this.requestedBy,
+  });
+
+  @override
+  List<Object?> get props => [leaseId, requestedBy];
+}
+
+class ApproveMoveOutByManagerEvent extends LeaseMovementEvent {
+  final String movementId;
+  final String managerId;
+
+  const ApproveMoveOutByManagerEvent({
+    required this.movementId,
+    required this.managerId,
+  });
+
+  @override
+  List<Object?> get props => [movementId, managerId];
+}
+
+class CompleteMovementBySecurityEvent extends LeaseMovementEvent {
+  final String movementId;
+  final String securityId;
+
+  const CompleteMovementBySecurityEvent({
+    required this.movementId,
+    required this.securityId,
+  });
+
+  @override
+  List<Object?> get props => [movementId, securityId];
+}
+
+class CompleteMoveInByManagerEvent extends LeaseMovementEvent {
+  final String movementId;
+  final String managerId;
+
+  const CompleteMoveInByManagerEvent({
+    required this.movementId,
+    required this.managerId,
+  });
+
+  @override
+  List<Object?> get props => [movementId, managerId];
 }
 
 class RejectMovementBySecurityEvent extends LeaseMovementEvent {
@@ -81,17 +120,4 @@ class RejectMovementBySecurityEvent extends LeaseMovementEvent {
 
   @override
   List<Object?> get props => [movementId, securityId, reason];
-}
-
-class CompleteMovementBySecurityEvent extends LeaseMovementEvent {
-  final String movementId;
-  final String securityId;
-
-  const CompleteMovementBySecurityEvent({
-    required this.movementId,
-    required this.securityId,
-  });
-
-  @override
-  List<Object?> get props => [movementId, securityId];
 }

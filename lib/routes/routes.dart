@@ -26,6 +26,8 @@ import '../module/admin/home/view/admin_home_screen.dart';
 import '../module/admin/lease/view/add/add_lease_screen.dart';
 import '../module/admin/lease/view/details/lease_details_screen.dart';
 import '../module/admin/lease/view/list/lease_list_screen.dart';
+import '../module/admin/lease/view/move_out/lease_move_out_screen.dart';
+import '../module/admin/lease/view/renewal/lease_renewal_screen.dart';
 import '../module/admin/maintainence/view/add/add_maintainence_screen.dart';
 import '../module/admin/maintainence/view/list/maintenance_list_screen.dart';
 import '../module/admin/payment/view/screen/add/payment_add_screen.dart';
@@ -44,6 +46,10 @@ import '../module/auth/splash/splash_screen.dart';
 import '../module/auth/welcome/welcome_screen.dart';
 import '../module/resident/home/view/resident_home_screen.dart';
 import '../module/resident/lease_details/resident_lease_details_screen.dart';
+import '../module/resident/onboarding/screen/move_in_details_screen.dart';
+import '../module/resident/onboarding/screen/tenant_onboarding_screen.dart';
+import '../module/resident/onboarding/screen/waiting_approval_screen.dart';
+import '../module/resident/renewal/screen/tenant_renewal_screen.dart';
 import '../module/staff/view/maintaince_staff/staff_maintenance_dashboard_screen.dart';
 import '../module/staff/view/security/security_dashboard_screen.dart';
 import 'args/add_community_args.dart';
@@ -54,8 +60,11 @@ import 'args/add_unit_args.dart';
 import 'args/add_visitor_args.dart';
 import 'args/edit_profile_args.dart';
 import 'args/lease_details_args.dart';
+import 'args/lease_move_out_args.dart';
+import 'args/lease_renewal_args.dart';
 import 'args/maintenance_list_args.dart';
 import 'args/resident_details_args.dart';
+import 'args/tenant_onboarding_args.dart';
 import 'args/unit_details_args.dart';
 import 'args/unit_list_args.dart';
 import 'args/visitor_list_args.dart';
@@ -330,6 +339,38 @@ final GoRouter router = GoRouter(
         );
       },
     ),
+    GoRoute(
+      path: RouterPath.leaseRenewal,
+      name: 'lease-renewal-screen',
+      pageBuilder: (context, state) {
+        final args = state.extra as LeaseRenewalArgs;
+
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: LeaseRenewalScreen(
+            lease: args.lease,
+            unitName: args.unitName,
+            communityName: args.communityName,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: RouterPath.leaseMoveOut,
+      name: 'lease-move-out-screen',
+      pageBuilder: (context, state) {
+        final args = state.extra as LeaseMoveOutArgs;
+
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: LeaseMoveOutScreen(
+            lease: args.lease,
+            unitName: args.unitName,
+            communityName: args.communityName,
+          ),
+        );
+      },
+    ),
 
     GoRoute(
       path: RouterPath.addPayment,
@@ -392,11 +433,7 @@ final GoRouter router = GoRouter(
 
         return SlideTransitionPage(
           beginOffset: const Offset(1, 0),
-          page: VisitorListScreen(
-            orgId: args.orgId,
-            unitId: args.unitId,
-            isFromResident: args.isFromResident,
-          ),
+          page: VisitorListScreen(unitId: args.unitId),
         );
       },
     ),
@@ -452,6 +489,59 @@ final GoRouter router = GoRouter(
         return SlideTransitionPage(
           beginOffset: const Offset(1, 0),
           page: ResidentLeaseDetailsScreen(leaseDetails: args.leaseDetails),
+        );
+      },
+    ),
+    GoRoute(
+      path: RouterPath.tenantOnboarding,
+      name: 'tenant-onboarding-screen',
+      pageBuilder: (context, state) {
+        final args = state.extra as TenantOnboardingArgs;
+
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: TenantOnboardingScreen(
+            leaseId: args.leaseId,
+            movementId: args.movementId,
+            isReadOnly: args.isReadOnly,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: RouterPath.waitingApproval,
+      name: 'waiting-approval-screen',
+      pageBuilder: (context, state) {
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: const WaitingApprovalScreen(),
+        );
+      },
+    ),
+    GoRoute(
+      path: RouterPath.moveInDetails,
+      name: 'move-in-details-screen',
+      pageBuilder: (context, state) {
+        final args = state.extra as TenantOnboardingArgs;
+
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: MoveInDetailsScreen(
+            leaseId: args.leaseId,
+            movementId: args.movementId ?? '',
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: RouterPath.tenantRenewal,
+      name: 'tenant-renewal-screen',
+      pageBuilder: (context, state) {
+        final args = state.extra as ResidentLeaseDetailsArgs;
+
+        return SlideTransitionPage(
+          beginOffset: const Offset(1, 0),
+          page: TenantRenewalScreen(leaseDetails: args.leaseDetails),
         );
       },
     ),

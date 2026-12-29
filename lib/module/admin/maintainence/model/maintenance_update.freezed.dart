@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'maintenance_update.dart';
@@ -9,6 +9,7 @@ part of 'maintenance_update.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $MaintenanceUpdateCopyWith<MaintenanceUpdate> get copyWith => _$MaintenanceUpdat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MaintenanceUpdate&&(identical(other.id, id) || other.id == id)&&(identical(other.maintenanceRequestId, maintenanceRequestId) || other.maintenanceRequestId == maintenanceRequestId)&&(identical(other.updatedBy, updatedBy) || other.updatedBy == updatedBy)&&(identical(other.status, status) || other.status == status)&&(identical(other.note, note) || other.note == note)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  final _this = this as MaintenanceUpdate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MaintenanceUpdate&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.maintenanceRequestId, _this.maintenanceRequestId) || other.maintenanceRequestId == _this.maintenanceRequestId)&&(identical(other.updatedBy, _this.updatedBy) || other.updatedBy == _this.updatedBy)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,maintenanceRequestId,updatedBy,status,note,createdAt);
+int get hashCode {
+  final _this = this as MaintenanceUpdate;
+  return Object.hash(runtimeType,_this.id,_this.maintenanceRequestId,_this.updatedBy,_this.status,_this.note,_this.createdAt);
+}
 
 @override
 String toString() {
-  return 'MaintenanceUpdate(id: $id, maintenanceRequestId: $maintenanceRequestId, updatedBy: $updatedBy, status: $status, note: $note, createdAt: $createdAt)';
+  final _this = this as MaintenanceUpdate;
+  return 'MaintenanceUpdate(id: ${_this.id}, maintenanceRequestId: ${_this.maintenanceRequestId}, updatedBy: ${_this.updatedBy}, status: ${_this.status}, note: ${_this.note}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -66,7 +72,7 @@ class _$MaintenanceUpdateCopyWithImpl<$Res>
 /// Create a copy of MaintenanceUpdate
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? maintenanceRequestId = null,Object? updatedBy = null,Object? status = null,Object? note = null,Object? createdAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(MaintenanceUpdate(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,maintenanceRequestId: null == maintenanceRequestId ? _self.maintenanceRequestId : maintenanceRequestId // ignore: cast_nullable_to_non_nullable
 as String,updatedBy: null == updatedBy ? _self.updatedBy : updatedBy // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaintenanceUpdate&&(identical(other.id, id) || other.id == id)&&(identical(other.maintenanceRequestId, maintenanceRequestId) || other.maintenanceRequestId == maintenanceRequestId)&&(identical(other.updatedBy, updatedBy) || other.updatedBy == updatedBy)&&(identical(other.status, status) || other.status == status)&&(identical(other.note, note) || other.note == note)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaintenanceUpdate&&(identical(other.id, id) || other.id == id)&&(identical(other.maintenanceRequestId, maintenanceRequestId) || other.maintenanceRequestId == maintenanceRequestId)&&(identical(other.updatedBy, updatedBy) || other.updatedBy == updatedBy)&&(identical(other.status, status) || other.status == status)&&(identical(other.note, note) || other.note == note)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,maintenanceRequestId,updatedBy,status,note,createdAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,maintenanceRequestId,updatedBy,status,note,createdAt);
+}
 
 @override
 String toString() {
-  return 'MaintenanceUpdate(id: $id, maintenanceRequestId: $maintenanceRequestId, updatedBy: $updatedBy, status: $status, note: $note, createdAt: $createdAt)';
+    return 'MaintenanceUpdate(id: $id, maintenanceRequestId: $maintenanceRequestId, updatedBy: $updatedBy, status: $status, note: $note, createdAt: $createdAt)';
 }
 
 

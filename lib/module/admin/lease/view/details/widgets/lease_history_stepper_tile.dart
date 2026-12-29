@@ -11,6 +11,9 @@ class LeaseHistoryStepperTile extends StatelessWidget {
   final LeaseStepperStatus status;
   final bool isLast;
   final bool showActions;
+  final String acceptLabel;
+  final String rejectLabel;
+  final bool showReject;
   final VoidCallback? onAccept;
   final VoidCallback? onReject;
 
@@ -23,6 +26,9 @@ class LeaseHistoryStepperTile extends StatelessWidget {
     this.status = LeaseStepperStatus.pending,
     this.isLast = false,
     this.showActions = false,
+    this.acceptLabel = 'Accept',
+    this.rejectLabel = 'Reject',
+    this.showReject = true,
     this.onAccept,
     this.onReject,
   });
@@ -133,33 +139,35 @@ class LeaseHistoryStepperTile extends StatelessWidget {
                       children: [
                         Expanded(
                           child: CustomButton(
-                            label: 'Accept',
+                            label: acceptLabel,
                             padding: const EdgeInsets.symmetric(
                               vertical: AppConsts.pSmall,
                             ),
                             onPressed: onAccept ?? () {},
                           ),
                         ),
-                        const SizedBox(width: AppConsts.pSmall),
-                        Expanded(
-                          child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: context.error),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  AppConsts.rSmall,
+                        if (showReject) ...[
+                          const SizedBox(width: AppConsts.pSmall),
+                          Expanded(
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(color: context.error),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppConsts.rSmall,
+                                  ),
+                                ),
+                              ),
+                              onPressed: onReject ?? () {},
+                              child: Text(
+                                rejectLabel,
+                                style: context.bodyMedium?.copyWith(
+                                  color: context.error,
                                 ),
                               ),
                             ),
-                            onPressed: onReject ?? () {},
-                            child: Text(
-                              'Reject',
-                              style: context.bodyMedium?.copyWith(
-                                color: context.error,
-                              ),
-                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ],

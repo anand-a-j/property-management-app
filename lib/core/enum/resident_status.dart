@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 enum ResidentStatus {
+  @JsonValue('invited')
+  invited,
+
   @JsonValue('onboarding')
   onboarding,
 
@@ -13,8 +16,23 @@ enum ResidentStatus {
 }
 
 extension ResidentStatusX on ResidentStatus {
+  String get value {
+    switch (this) {
+      case ResidentStatus.invited:
+        return 'invited';
+      case ResidentStatus.onboarding:
+        return 'onboarding';
+      case ResidentStatus.current:
+        return 'current';
+      case ResidentStatus.exited:
+        return 'exited';
+    }
+  }
+
   String get label {
     switch (this) {
+      case ResidentStatus.invited:
+        return 'Invited';
       case ResidentStatus.onboarding:
         return 'Onboarding';
       case ResidentStatus.current:
@@ -26,6 +44,8 @@ extension ResidentStatusX on ResidentStatus {
 
   Color get color {
     switch (this) {
+      case ResidentStatus.invited:
+        return Colors.blue;
       case ResidentStatus.onboarding:
         return Colors.orange;
       case ResidentStatus.current:

@@ -13,20 +13,53 @@ class ProfileAdapter extends TypeAdapter<Profile> {
   @override
   Profile read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0,
+        field1,
+        field2,
+        field3,
+        field4,
+        field5,
+        field6,
+        field7,
+        field8,
+        field9;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        case 4:
+          field4 = reader.read();
+        case 5:
+          field5 = reader.read();
+        case 6:
+          field6 = reader.read();
+        case 7:
+          field7 = reader.read();
+        case 8:
+          field8 = reader.read();
+        case 9:
+          field9 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return Profile(
-      id: fields[0] as String,
-      name: fields[1] as String,
-      email: fields[2] as String,
-      phone: fields[3] as String?,
-      role: fields[4] as UserRole,
-      createdAt: fields[5] as DateTime?,
-      updatedAt: fields[6] as DateTime?,
-      deletedAt: fields[7] as DateTime?,
-      orgId: fields[8] as String?,
-      profileDetails: fields[9] as ProfileDetails?,
+      id: field0 as String,
+      name: field1 as String,
+      email: field2 as String,
+      phone: field3 as String?,
+      role: field4 as UserRole,
+      createdAt: field5 as DateTime?,
+      updatedAt: field6 as DateTime?,
+      deletedAt: field7 as DateTime?,
+      orgId: field8 as String?,
+      profileDetails: field9 as ProfileDetails?,
     );
   }
 

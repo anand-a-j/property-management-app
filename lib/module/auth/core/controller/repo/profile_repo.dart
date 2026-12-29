@@ -18,8 +18,12 @@ class ProfileRepo {
           .eq('profile_id', profileId)
           .maybeSingle();
 
+      if (data == null) {
+        return DataResponse(data: null);
+      }
+
       final profileDetails = ProfileDetails.fromJson(
-        data as Map<String, dynamic>,
+        Map<String, dynamic>.from(data),
       );
 
       return DataResponse(data: profileDetails);

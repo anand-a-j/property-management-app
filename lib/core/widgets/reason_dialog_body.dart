@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:naseem/core/core.dart' show CustomTextField;
+import 'package:naseem/core/extension/common.dart';
 
 class ReasonDialogBody extends StatefulWidget {
   const ReasonDialogBody({
@@ -41,85 +42,106 @@ class _ReasonDialogBodyState extends State<ReasonDialogBody> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return AlertDialog(
-      title: Text(widget.title),
-      content: Form(
-        key: _formKey,
-        child: CustomTextField(
-          controller: _controller,
-    
-          hintText: 'Enter reason',
-          labelText: 'Reason',
-          maxLines: 3,
-          validator: (value) => value == null || value.trim().isEmpty
-              ? 'Reason is required'
-              : null,
-        ),
-      ),
-      actions: [
-        Row(
-          children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: widget.isLoading ? null : () => Navigator.pop(context),
-                child: Container(
-                  height: 43,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      width: 1,
-                      color: theme.colorScheme.secondary.withValues(
-                        alpha: 0.35,
-                      ),
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Text(
-                      widget.cancelTitle,
-                      style: theme.textTheme.bodyLarge,
-                    ),
+    return Dialog(
+      backgroundColor: context.onPrimary,
+      surfaceTintColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.title,
+                  style: context.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: context.secondary,
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: GestureDetector(
-                onTap: widget.isLoading ? null : _onSubmit,
-                child: Container(
-                  height: 43,
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: widget.isWarning
-                        ? theme.colorScheme.error
-                        : theme.colorScheme.primary,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: widget.isLoading
-                        ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: theme.colorScheme.onPrimary,
+                const SizedBox(height: 16),
+                CustomTextField(
+                  controller: _controller,
+                  hintText: 'Enter reason',
+                  labelText: 'Reason',
+                  maxLines: 3,
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Reason is required'
+                      : null,
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: widget.isLoading
+                            ? null
+                            : () => Navigator.pop(context),
+                        child: Container(
+                          height: 43,
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            border: Border.all(
+                              width: 1,
+                              color: context.secondary.withValues(alpha: 0.35),
                             ),
-                          )
-                        : Text(
-                            widget.submitTitle,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onPrimary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Text(
+                              widget.cancelTitle,
+                              style: context.bodyLarge?.copyWith(
+                                color: context.secondary,
+                              ),
                             ),
                           ),
-                  ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: widget.isLoading ? null : _onSubmit,
+                        child: Container(
+                          height: 43,
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: widget.isWarning
+                                ? context.error
+                                : context.primary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: widget.isLoading
+                                ? SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: context.onPrimary,
+                                    ),
+                                  )
+                                : Text(
+                                    widget.submitTitle,
+                                    style: context.bodyLarge?.copyWith(
+                                      color: context.onPrimary,
+                                    ),
+                                  ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }

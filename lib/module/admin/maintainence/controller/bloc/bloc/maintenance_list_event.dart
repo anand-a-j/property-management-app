@@ -10,18 +10,20 @@ abstract class MaintenanceListEvent extends Equatable {
 class GetMaintenanceListEvent extends MaintenanceListEvent {
   final String orgId;
   final String? unitId;
+  final String? createdBy;
   final int page;
   final int limit;
 
   const GetMaintenanceListEvent({
     required this.orgId,
     this.unitId,
+    this.createdBy,
     this.page = 1,
     this.limit = 10,
   });
 
   @override
-  List<Object?> get props => [orgId, unitId, page, limit];
+  List<Object?> get props => [orgId, unitId, createdBy, page, limit];
 }
 
 class LoadMoreMaintenanceEvent extends MaintenanceListEvent {

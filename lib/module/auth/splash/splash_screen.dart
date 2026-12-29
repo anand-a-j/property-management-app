@@ -70,7 +70,6 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Center(
           child: GestureDetector(
             onTap: () {
-              context.read<AppCubit>().setAdminDashIndex(0);
               context.read<AuthBloc>().add(const AuthSignOut());
             },
             child: Text(

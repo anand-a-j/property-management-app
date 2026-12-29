@@ -51,9 +51,20 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
       "unitId: ${widget.unitId}",
     );
 
-    // If opened from resident and unitId is null or empty, don't fetch.
-    if (widget.isFromResident &&
-        (widget.unitId == null || widget.unitId!.trim().isEmpty)) {
+    final residentId = authentication.profile?.id;
+
+    // For resident view, always fetch maintenance requests created by this resident
+    // regardless of unit changes so old requests aren't lost and other tenants' tickets never leak.
+    if (widget.isFromResident) {
+      if (residentId == null || residentId.trim().isEmpty) return;
+
+      _maintenanceBloc.add(
+        GetMaintenanceListEvent(
+          orgId: authentication.profile?.orgId ?? '',
+          unitId: null,
+          createdBy: residentId,
+        ),
+      );
       return;
     }
 
@@ -119,10 +130,6 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
         ),
       ],
       child: Scaffold(
-        appBar: CustomAppBar(
-          title: 'Maintenance Requests',
-          leadingOnTap: () => context.pop(),
-        ),
         body: BlocBuilder<MaintenanceListBloc, MaintenanceListState>(
           builder: (context, state) {
             // INITIAL LOADING
@@ -174,7 +181,9 @@ class _MaintenanceListScreenState extends State<MaintenanceListScreen> {
                       final maintenance = maintenanceList[index];
 
                       return GestureDetector(
-                        onTap: () {
+                        onTap: widget.isFromResident
+                            ? null
+                            : () {
                           MoreOptionsBottomSheet.show(
                             context: context,
                             items: [

@@ -13,11 +13,29 @@ _SecurityLeaseMovement _$SecurityLeaseMovementFromJson(
   movementId: json['movement_id'] as String,
   leaseId: json['lease_id'] as String?,
   movementType: json['movement_type'] as String?,
-  status: json['status'] as String? ?? 'pending_security',
+  status: json['status'] as String? ?? 'approved',
   requestedBy: json['requested_by'] as String?,
   requestedAt: json['requested_at'] == null
       ? null
       : DateTime.parse(json['requested_at'] as String),
+  hasVehicle: json['has_vehicle'] as bool? ?? false,
+  accessCardsCount: (json['access_cards_count'] as num?)?.toInt(),
+  preferredMoveInAt: json['preferred_move_in_at'] == null
+      ? null
+      : DateTime.parse(json['preferred_move_in_at'] as String),
+  moveInDetailsSubmittedAt: json['move_in_details_submitted_at'] == null
+      ? null
+      : DateTime.parse(json['move_in_details_submitted_at'] as String),
+  vehicles:
+      (json['vehicles'] as List<dynamic>?)
+          ?.map((e) => LeaseVehicle.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  coOccupants:
+      (json['co_occupants'] as List<dynamic>?)
+          ?.map((e) => LeaseCoOccupant.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
   managerReviewedBy: json['manager_reviewed_by'] as String?,
   managerReviewedAt: json['manager_reviewed_at'] == null
       ? null
@@ -47,8 +65,11 @@ _SecurityLeaseMovement _$SecurityLeaseMovementFromJson(
   leaseStatus: json['lease_status'] as String?,
   unitId: json['unit_id'] as String?,
   unitName: json['unit_name'] as String?,
+  communityId: json['community_id'] as String?,
+  communityName: json['community_name'] as String?,
   residentId: json['resident_id'] as String?,
   residentName: json['resident_name'] as String?,
+  residentPhone: json['resident_phone'] as String?,
   requestedByName: json['requested_by_name'] as String?,
 );
 
@@ -62,6 +83,13 @@ Map<String, dynamic> _$SecurityLeaseMovementToJson(
   'status': instance.status,
   'requested_by': instance.requestedBy,
   'requested_at': instance.requestedAt?.toIso8601String(),
+  'has_vehicle': instance.hasVehicle,
+  'access_cards_count': instance.accessCardsCount,
+  'preferred_move_in_at': instance.preferredMoveInAt?.toIso8601String(),
+  'move_in_details_submitted_at': instance.moveInDetailsSubmittedAt
+      ?.toIso8601String(),
+  'vehicles': instance.vehicles.map((e) => e.toJson()).toList(),
+  'co_occupants': instance.coOccupants.map((e) => e.toJson()).toList(),
   'manager_reviewed_by': instance.managerReviewedBy,
   'manager_reviewed_at': instance.managerReviewedAt?.toIso8601String(),
   'manager_rejection_reason': instance.managerRejectionReason,
@@ -77,7 +105,10 @@ Map<String, dynamic> _$SecurityLeaseMovementToJson(
   'lease_status': instance.leaseStatus,
   'unit_id': instance.unitId,
   'unit_name': instance.unitName,
+  'community_id': instance.communityId,
+  'community_name': instance.communityName,
   'resident_id': instance.residentId,
   'resident_name': instance.residentName,
+  'resident_phone': instance.residentPhone,
   'requested_by_name': instance.requestedByName,
 };

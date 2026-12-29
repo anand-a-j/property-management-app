@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'lease_payment_details.dart';
@@ -9,6 +9,7 @@ part of 'lease_payment_details.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $LeasePaymentDetailsCopyWith<LeasePaymentDetails> get copyWith => _$LeasePayment
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeasePaymentDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.resident, resident) || other.resident == resident));
+  final _this = this as LeasePaymentDetails;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LeasePaymentDetails&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.resident, _this.resident) || other.resident == _this.resident));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,unit,resident);
+int get hashCode {
+  final _this = this as LeasePaymentDetails;
+  return Object.hash(runtimeType,_this.id,_this.unit,_this.resident);
+}
 
 @override
 String toString() {
-  return 'LeasePaymentDetails(id: $id, unit: $unit, resident: $resident)';
+  final _this = this as LeasePaymentDetails;
+  return 'LeasePaymentDetails(id: ${_this.id}, unit: ${_this.unit}, resident: ${_this.resident})';
 }
 
 
@@ -66,7 +72,7 @@ class _$LeasePaymentDetailsCopyWithImpl<$Res>
 /// Create a copy of LeasePaymentDetails
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? unit = freezed,Object? resident = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(LeasePaymentDetails(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,unit: freezed == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as UnitPaymentDetails?,resident: freezed == resident ? _self.resident : resident // ignore: cast_nullable_to_non_nullable
@@ -255,16 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeasePaymentDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.resident, resident) || other.resident == resident));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LeasePaymentDetails&&(identical(other.id, id) || other.id == id)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.resident, resident) || other.resident == resident));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,unit,resident);
+int get hashCode {
+    return Object.hash(runtimeType,id,unit,resident);
+}
 
 @override
 String toString() {
-  return 'LeasePaymentDetails(id: $id, unit: $unit, resident: $resident)';
+    return 'LeasePaymentDetails(id: $id, unit: $unit, resident: $resident)';
 }
 
 
@@ -345,16 +353,21 @@ $UnitPaymentDetailsCopyWith<UnitPaymentDetails> get copyWith => _$UnitPaymentDet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UnitPaymentDetails&&(identical(other.name, name) || other.name == name));
+  final _this = this as UnitPaymentDetails;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UnitPaymentDetails&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+  final _this = this as UnitPaymentDetails;
+  return Object.hash(runtimeType,_this.name);
+}
 
 @override
 String toString() {
-  return 'UnitPaymentDetails(name: $name)';
+  final _this = this as UnitPaymentDetails;
+  return 'UnitPaymentDetails(name: ${_this.name})';
 }
 
 
@@ -383,7 +396,7 @@ class _$UnitPaymentDetailsCopyWithImpl<$Res>
 /// Create a copy of UnitPaymentDetails
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(UnitPaymentDetails(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -544,16 +557,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UnitPaymentDetails&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UnitPaymentDetails&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+    return Object.hash(runtimeType,name);
+}
 
 @override
 String toString() {
-  return 'UnitPaymentDetails(name: $name)';
+    return 'UnitPaymentDetails(name: $name)';
 }
 
 
@@ -608,16 +623,21 @@ $ResidentPaymentDetailsCopyWith<ResidentPaymentDetails> get copyWith => _$Reside
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResidentPaymentDetails&&(identical(other.name, name) || other.name == name));
+  final _this = this as ResidentPaymentDetails;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResidentPaymentDetails&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+  final _this = this as ResidentPaymentDetails;
+  return Object.hash(runtimeType,_this.name);
+}
 
 @override
 String toString() {
-  return 'ResidentPaymentDetails(name: $name)';
+  final _this = this as ResidentPaymentDetails;
+  return 'ResidentPaymentDetails(name: ${_this.name})';
 }
 
 
@@ -646,7 +666,7 @@ class _$ResidentPaymentDetailsCopyWithImpl<$Res>
 /// Create a copy of ResidentPaymentDetails
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(ResidentPaymentDetails(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -807,16 +827,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResidentPaymentDetails&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResidentPaymentDetails&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name);
+int get hashCode {
+    return Object.hash(runtimeType,name);
+}
 
 @override
 String toString() {
-  return 'ResidentPaymentDetails(name: $name)';
+    return 'ResidentPaymentDetails(name: $name)';
 }
 
 

@@ -13,24 +13,64 @@ class ProfileDetailsAdapter extends TypeAdapter<ProfileDetails> {
   @override
   ProfileDetails read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0,
+        field1,
+        field2,
+        field3,
+        field4,
+        field5,
+        field6,
+        field7,
+        field8,
+        field9,
+        field10;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        case 4:
+          field4 = reader.read();
+        case 5:
+          field5 = reader.read();
+        case 6:
+          field6 = reader.read();
+        case 7:
+          field7 = reader.read();
+        case 8:
+          field8 = reader.read();
+        case 9:
+          field9 = reader.read();
+        case 10:
+          field10 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return ProfileDetails(
-      profileId: fields[0] as String?,
-      firstName: fields[1] == null ? '' : fields[1] as String,
-      lastName: fields[2] == null ? '' : fields[2] as String,
-      nickname: fields[3] as String?,
-      emiratesId: fields[4] as String?,
-      createdAt: fields[5] as DateTime?,
-      updatedAt: fields[6] as DateTime?,
+      profileId: field0 as String?,
+      firstName: field1 == null ? '' : field1 as String,
+      lastName: field2 == null ? '' : field2 as String,
+      nickname: field3 as String?,
+      emiratesId: field4 as String?,
+      createdAt: field5 as DateTime?,
+      updatedAt: field6 as DateTime?,
+      emiratesIdDocPath: field7 as String?,
+      passportDocPath: field8 as String?,
+      visaDocPath: field9 as String?,
+      inviteAcceptedAt: field10 as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ProfileDetails obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.profileId)
       ..writeByte(1)
@@ -44,7 +84,15 @@ class ProfileDetailsAdapter extends TypeAdapter<ProfileDetails> {
       ..writeByte(5)
       ..write(obj.createdAt)
       ..writeByte(6)
-      ..write(obj.updatedAt);
+      ..write(obj.updatedAt)
+      ..writeByte(7)
+      ..write(obj.emiratesIdDocPath)
+      ..writeByte(8)
+      ..write(obj.passportDocPath)
+      ..writeByte(9)
+      ..write(obj.visaDocPath)
+      ..writeByte(10)
+      ..write(obj.inviteAcceptedAt);
   }
 
   @override
@@ -75,6 +123,12 @@ _ProfileDetails _$ProfileDetailsFromJson(Map<String, dynamic> json) =>
       updatedAt: json['updated_at'] == null
           ? null
           : DateTime.parse(json['updated_at'] as String),
+      emiratesIdDocPath: json['emirates_id_doc_path'] as String?,
+      passportDocPath: json['passport_doc_path'] as String?,
+      visaDocPath: json['visa_doc_path'] as String?,
+      inviteAcceptedAt: json['invite_accepted_at'] == null
+          ? null
+          : DateTime.parse(json['invite_accepted_at'] as String),
     );
 
 Map<String, dynamic> _$ProfileDetailsToJson(_ProfileDetails instance) =>
@@ -86,4 +140,8 @@ Map<String, dynamic> _$ProfileDetailsToJson(_ProfileDetails instance) =>
       'emirates_id': instance.emiratesId,
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),
+      'emirates_id_doc_path': instance.emiratesIdDocPath,
+      'passport_doc_path': instance.passportDocPath,
+      'visa_doc_path': instance.visaDocPath,
+      'invite_accepted_at': instance.inviteAcceptedAt?.toIso8601String(),
     };

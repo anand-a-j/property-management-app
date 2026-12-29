@@ -89,10 +89,6 @@ class _StaffListScreenState extends State<StaffListScreen> {
         color: context.onPrimary,
         child: SafeArea(
           child: Scaffold(
-            appBar: CustomAppBar(
-              title: 'Staffs',
-              leadingOnTap: () => context.pop(),
-            ),
             body: Column(
               children: [
                 SearchTextField(

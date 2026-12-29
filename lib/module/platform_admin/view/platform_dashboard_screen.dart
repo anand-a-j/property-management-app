@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:naseem/core/widgets/status_tag.dart';
-import 'package:naseem/module/platform_admin/view/widgets/platform_appbar.dart';
-import 'package:naseem/module/platform_admin/view/widgets/platform_logout_button.dart';
+import 'package:naseem/core/bloc/cubit/app_cubit.dart';
+import 'package:naseem/core/enum/user_role.dart';
+import 'package:naseem/core/widgets/drawer/app_drawer.dart';
+import 'package:naseem/core/widgets/drawer/drawer_appbar.dart';
+import 'package:naseem/module/auth/password/view/change_password_screen.dart';
 
 import '../../../core/core.dart';
 import '../../../core/enum/sign_up_type.dart';
 import '../../../core/widgets/stats_card.dart';
 import '../../../routes/router_path.dart';
-import '../../auth/core/controller/bloc/auth_bloc.dart';
-import '../../auth/core/controller/bloc/auth_event.dart';
-import '../../auth/core/controller/bloc/auth_state.dart';
 import '../../auth/core/model/profile.dart';
 import '../controller/bloc/manager_bloc.dart';
 import '../model/manager_response.dart';
@@ -26,93 +26,127 @@ class PlatformDashboardScreen extends StatefulWidget {
 }
 
 class _PlatformDashboardScreenState extends State<PlatformDashboardScreen> {
+  late final PageController _pageController;
+  int _currentPage = 0;
+
   @override
   void initState() {
     super.initState();
+    _pageController = PageController(initialPage: 0);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<AppCubit>().resetDrawerForRole(UserRole.platformAdmin);
       context.read<ManagerBloc>().add(const FetchManagers());
     });
   }
 
   @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onDrawerSelect(String key) {
+    final appCubit = context.read<AppCubit>();
+    switch (key) {
+      case 'home':
+        appCubit.selectDrawerItem(key: key, title: 'Platform Admin');
+        setState(() => _currentPage = 0);
+        _pageController.jumpToPage(0);
+        break;
+      case 'change_password':
+        appCubit.selectDrawerItem(key: key, title: 'Change Password');
+        setState(() => _currentPage = 1);
+        _pageController.jumpToPage(1);
+        break;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocListener<AuthBloc, AuthState>(
-      listener: (context, state) {
-        if (state is AuthLogoutSuccess) {
-          context.go(RouterPath.welcome);
-        }
+    final isDashboard = _currentPage == 0;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+
+        CustomDialog.confirmationDialog(
+          context: context,
+          title: 'Exit',
+          subTitle: 'Are you sure you want to exit the app?',
+          cancelTitle: 'No',
+          sumbitTitle: 'Yes',
+          cancelOnTap: () => Navigator.pop(context),
+          sumbitOnTap: () {
+            Navigator.pop(context);
+            SystemNavigator.pop();
+          },
+        );
       },
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        appBar: PlatformAppBar(
-          title: 'Platform Admin',
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: AppConsts.pSide),
-              child: PlatformLogoutButton(
-                onPressed: () {
-                  CustomDialog.confirmationDialog(
-                    context: context,
-                    title: 'Sign Out',
-                    subTitle: 'Are you sure you want to sign out?',
-                    cancelTitle: 'Cancel',
-                    sumbitTitle: 'Sign Out',
-                    cancelOnTap: () {
-                      Navigator.pop(context);
-                    },
-                    sumbitOnTap: () {
-                      context.read<AuthBloc>().add(const AuthSignOut());
-                    },
-                  );
+        drawerEnableOpenDragGesture: true,
+        appBar: DrawerAppBar(
+          backgroundColor: isDashboard ? context.secondary : null,
+          foregroundColor: isDashboard ? context.onPrimary : null,
+        ),
+        drawer: AppDrawer(onSelect: _onDrawerSelect),
+        body: PageView(
+          controller: _pageController,
+          physics: const NeverScrollableScrollPhysics(),
+          allowImplicitScrolling: false,
+          children: [
+            SafeArea(
+              child: BlocBuilder<ManagerBloc, ManagerState>(
+                builder: (context, state) {
+                  if (state is ManagerLoading) {
+                    return const _DashboardLoading();
+                  }
+
+                  if (state is ManagerFailed) {
+                    return _DashboardError(
+                      message: state.error,
+                      onRetry: () {
+                        context.read<ManagerBloc>().add(const FetchManagers());
+                      },
+                    );
+                  }
+
+                  if (state is ManagerSuccess) {
+                    return SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _DashboardHeaderOverview(response: state.response),
+                          const SizedBox(height: AppConsts.pSide),
+                          _ManagerListSection(
+                            managers: state.response.managers,
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return const SizedBox.shrink();
                 },
               ),
             ),
+            const ChangePasswordScreen(),
           ],
         ),
-
-        body: SafeArea(
-          child: BlocBuilder<ManagerBloc, ManagerState>(
-            builder: (context, state) {
-              if (state is ManagerLoading) {
-                return const _DashboardLoading();
-              }
-
-              if (state is ManagerFailed) {
-                return _DashboardError(
-                  message: state.error,
-                  onRetry: () {
-                    context.read<ManagerBloc>().add(const FetchManagers());
-                  },
-                );
-              }
-
-              if (state is ManagerSuccess) {
-                return SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _DashboardHeaderOverview(response: state.response),
-                      const SizedBox(height: AppConsts.pSide),
-                      _ManagerListSection(managers: state.response.managers),
-                    ],
-                  ),
-                );
-              }
-
-              return const SizedBox.shrink();
-            },
-          ),
-        ),
-        floatingActionButton: FloatingAddButton(
-          title: "Add Manager",
-          onTap: () {
-            context.push(
-              RouterPath.signUp,
-              extra: {'type': SignUpType.manager},
-            );
-          },
-        ),
+        floatingActionButton: isDashboard
+            ? FloatingAddButton(
+                title: 'Add Manager',
+                onTap: () {
+                  context.push(
+                    RouterPath.signUp,
+                    extra: {'type': SignUpType.manager},
+                  );
+                },
+              )
+            : null,
       ),
     );
   }
@@ -214,7 +248,6 @@ class _ManagerListSection extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _DashboardLoading extends StatelessWidget {

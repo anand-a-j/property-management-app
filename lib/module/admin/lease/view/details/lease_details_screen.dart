@@ -6,6 +6,8 @@ import 'package:naseem/module/admin/lease/view/details/widgets/lease_details_car
 import 'package:naseem/module/admin/lease/view/details/widgets/lease_history_stepper.dart';
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
 import 'package:naseem/routes/args/add_payment_args.dart';
+import 'package:naseem/routes/args/lease_move_out_args.dart';
+import 'package:naseem/routes/args/lease_renewal_args.dart';
 import 'package:naseem/routes/router_path.dart';
 
 import '../../../../../core/core.dart';
@@ -36,6 +38,7 @@ class _LeaseDetailsScreenState extends State<LeaseDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   int _selectedIndex = 0;
+  int _refreshTick = 0;
 
   @override
   void initState() {
@@ -63,6 +66,8 @@ class _LeaseDetailsScreenState extends State<LeaseDetailsScreen>
   @override
   Widget build(BuildContext context) {
     final isDraft = widget.lease.status == LeaseStatus.draft;
+    final canAddPayment =
+        !isDraft && widget.lease.status != LeaseStatus.awaitingMoveIn;
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -76,6 +81,73 @@ class _LeaseDetailsScreenState extends State<LeaseDetailsScreen>
             unit: widget.unit,
             community: widget.community,
           ),
+
+          if (!widget.isFromResident &&
+              widget.lease.status == LeaseStatus.active)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppConsts.pSide,
+                0,
+                AppConsts.pSide,
+                AppConsts.pSmall,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        context.push(
+                          RouterPath.leaseRenewal,
+                          extra: LeaseRenewalArgs(
+                            lease: widget.lease,
+                            unitName: widget.unit.name ?? '',
+                            communityName: widget.community.name ?? '',
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.primary,
+                        side: BorderSide(color: context.primary),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppConsts.rSmall),
+                        ),
+                      ),
+                      icon: const Icon(Icons.autorenew_rounded, size: 18),
+                      label: const Text('Renewal'),
+                    ),
+                  ),
+                  const SizedBox(width: AppConsts.pSmall),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        await context.push(
+                          RouterPath.leaseMoveOut,
+                          extra: LeaseMoveOutArgs(
+                            lease: widget.lease,
+                            unitName: widget.unit.name ?? '',
+                            communityName: widget.community.name ?? '',
+                          ),
+                        );
+                        if (mounted) {
+                          setState(() => _refreshTick++);
+                        }
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.error,
+                        side: BorderSide(color: context.error),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppConsts.rSmall),
+                        ),
+                      ),
+                      icon: const Icon(Icons.exit_to_app_rounded, size: 18),
+                      label: const Text('Move-Out'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
 
           if (isDraft)
             const Expanded(
@@ -97,11 +169,15 @@ class _LeaseDetailsScreenState extends State<LeaseDetailsScreen>
                 controller: _tabController,
                 children: [
                   LeaseHistoryStepper(
+                    key: ValueKey('history_$_refreshTick'),
                     lease: widget.lease,
                     currentUserId: authentication.profile?.id ?? '',
-                    isFromResident: false,
+                    isFromResident: widget.isFromResident,
+                    unitName: widget.unit.name ?? '',
+                    communityName: widget.community.name ?? '',
                   ),
                   LeasePaymentsTab(
+                    key: ValueKey('payments_$_refreshTick'),
                     orgId: authentication.profile?.orgId ?? '',
                     leaseId: widget.lease.id,
                   ),
@@ -111,7 +187,7 @@ class _LeaseDetailsScreenState extends State<LeaseDetailsScreen>
           ],
         ],
       ),
-      floatingActionButton: !isDraft && _selectedIndex == 1
+      floatingActionButton: canAddPayment && _selectedIndex == 1
           ? FloatingAddButton(
               title: "Add Payment",
               onTap: () {

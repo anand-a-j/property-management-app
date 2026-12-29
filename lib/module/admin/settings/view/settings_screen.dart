@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:naseem/core/bloc/cubit/app_cubit.dart';
 import 'package:naseem/module/auth/core/controller/service/auth_service.dart';
 import 'package:naseem/routes/args/maintenance_list_args.dart';
 import 'package:naseem/routes/args/visitor_list_args.dart';
 import 'package:naseem/routes/router_path.dart';
 
 import '../../../../core/core.dart';
-import '../../../../routes/args/edit_profile_args.dart';
-import '../../../auth/core/controller/bloc/auth_bloc.dart';
-import '../../../auth/core/controller/bloc/auth_event.dart';
-import '../../../auth/core/controller/bloc/auth_state.dart';
 import 'widgets/settings_card.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -23,7 +17,6 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Settings'),
       body: Stack(
         children: [
           Positioned.fill(
@@ -149,9 +142,7 @@ class SettingsScreen extends StatelessWidget {
                       onTap: () {
                         context.push(
                           RouterPath.visitorList,
-                          extra: VisitorListArgs(
-                            orgId: authentication.profile?.orgId ?? "",
-                          ),
+                          extra: VisitorListArgs(),
                         );
                       },
                     ),
@@ -187,34 +178,6 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         ],
-      ),
-      bottomNavigationBar: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthLogoutSuccess) {
-            context.go(RouterPath.welcome);
-          }
-        },
-        child: CustomButton(
-          label: "Logout",
-          color: context.error,
-          padding: const EdgeInsetsGeometry.all(AppConsts.pSide),
-          onPressed: () {
-            CustomDialog.confirmationDialog(
-              context: context,
-              title: 'Sign Out',
-              subTitle: 'Are you sure you want to sign out?',
-              cancelTitle: 'Cancel',
-              sumbitTitle: 'Sign Out',
-              cancelOnTap: () {
-                Navigator.pop(context);
-              },
-              sumbitOnTap: () {
-                context.read<AppCubit>().setAdminDashIndex(0);
-                context.read<AuthBloc>().add(const AuthSignOut());
-              },
-            );
-          },
-        ),
       ),
     );
   }

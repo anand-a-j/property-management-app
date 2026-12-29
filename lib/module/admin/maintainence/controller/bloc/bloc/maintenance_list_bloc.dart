@@ -25,6 +25,7 @@ class MaintenanceListBloc
 
   String _orgId = '';
   String? _unitId;
+  String? _createdBy;
 
   bool _hasMore = true;
   bool _isLoadingMore = false;
@@ -36,13 +37,19 @@ class MaintenanceListBloc
     GetMaintenanceListEvent event,
     Emitter<MaintenanceListState> emit,
   ) async {
-    await _loadFirstPage(emit: emit, orgId: event.orgId, unitId: event.unitId);
+    await _loadFirstPage(
+      emit: emit,
+      orgId: event.orgId,
+      unitId: event.unitId,
+      createdBy: event.createdBy,
+    );
   }
 
   Future<void> _loadFirstPage({
     required Emitter<MaintenanceListState> emit,
     required String orgId,
     String? unitId,
+    String? createdBy,
   }) async {
     // Invalidate previous requests.
     final requestVersion = ++_requestVersion;
@@ -52,6 +59,10 @@ class MaintenanceListBloc
     _unitId = trimmedUnitId == null || trimmedUnitId.isEmpty
         ? null
         : trimmedUnitId;
+    final trimmedCreatedBy = createdBy?.trim();
+    _createdBy = trimmedCreatedBy == null || trimmedCreatedBy.isEmpty
+        ? null
+        : trimmedCreatedBy;
 
     _currentPage = 1;
     _hasMore = true;
@@ -74,6 +85,7 @@ class MaintenanceListBloc
       final response = await _maintenanceRepo.getMaintenanceList(
         orgId: _orgId,
         unitId: _unitId,
+        createdBy: _createdBy,
         page: 1,
         limit: _limit,
       );
@@ -123,6 +135,7 @@ class MaintenanceListBloc
       final response = await _maintenanceRepo.getMaintenanceList(
         orgId: _orgId,
         unitId: _unitId,
+        createdBy: _createdBy,
         page: nextPage,
         limit: _limit,
       );

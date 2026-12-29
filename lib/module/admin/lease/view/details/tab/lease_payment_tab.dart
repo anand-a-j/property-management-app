@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:naseem/core/utils/snackbar_manager.dart';
+import 'package:naseem/module/admin/lease/controller/repo/lease_move_out_repo.dart';
+import 'package:naseem/module/admin/payment/model/deposit_return_record.dart';
+import 'package:naseem/module/admin/payment/view/dialog/security_deposit_return_sheet.dart';
+import 'package:naseem/module/admin/payment/view/widgets/deposit_return_card.dart';
 
 import '../../../../../../core/core.dart';
 import '../../../../../../core/widgets/empty_state_view.dart';
@@ -35,16 +39,49 @@ class LeasePaymentsTab extends StatefulWidget {
 }
 
 class _LeasePaymentsTabState extends State<LeasePaymentsTab> {
+  final LeaseMoveOutRepo _moveOutRepo = LeaseMoveOutRepo();
+  DepositReturnRecord? _depositReturn;
+
   @override
   void initState() {
     super.initState();
     _fetchPayments();
+    _fetchDepositReturn();
   }
 
   void _fetchPayments() {
     context.read<PaymentListBloc>().add(
       FetchPaymentsEvent(orgId: widget.orgId, leaseId: widget.leaseId),
     );
+  }
+
+  Future<void> _fetchDepositReturn() async {
+    if (widget.orgId.isEmpty) return;
+    final res = await _moveOutRepo.getDepositReturns(
+      orgId: widget.orgId,
+      leaseId: widget.leaseId,
+    );
+    if (!mounted) return;
+    if (!res.hasError) {
+      final list = res.data ?? const [];
+      setState(() {
+        _depositReturn = list.isNotEmpty ? list.first : null;
+      });
+    }
+  }
+
+  Future<void> _openDepositReturnSheet() async {
+    final record = _depositReturn;
+    if (record == null) return;
+    final updated = await showSecurityDepositReturnSheet(
+      context,
+      moveOut: record.moveOut,
+      titleSubtitle:
+          '${record.leaseNumber} · ${record.residentName} (${record.unitName})',
+    );
+    if (updated && mounted) {
+      _fetchDepositReturn();
+    }
   }
 
   void _loadMore() {
@@ -83,11 +120,14 @@ class _LeasePaymentsTabState extends State<LeasePaymentsTab> {
           if (state is PaymentListLoadSuccess) {
             final payments = state.payments;
 
-            if (payments.isEmpty) {
+            if (payments.isEmpty && _depositReturn == null) {
               return const EmptyStateView(
                 message: 'No payments found for this lease',
               );
             }
+
+            final hasDeposit = _depositReturn != null;
+            final offset = hasDeposit ? 1 : 0;
 
             return ListView.builder(
               padding: const EdgeInsets.fromLTRB(
@@ -96,9 +136,18 @@ class _LeasePaymentsTabState extends State<LeasePaymentsTab> {
                 AppConsts.pSide,
                 0,
               ),
-              itemCount: payments.length + 1,
+              itemCount: payments.length + offset + 1,
               itemBuilder: (context, index) {
-                if (index == payments.length) {
+                if (hasDeposit && index == 0) {
+                  return DepositReturnCard(
+                    record: _depositReturn!,
+                    onTap: _openDepositReturnSheet,
+                  );
+                }
+
+                final paymentIndex = index - offset;
+
+                if (paymentIndex == payments.length) {
                   if (!state.hasMore) {
                     return const SizedBox(height: 20);
                   }
@@ -113,7 +162,7 @@ class _LeasePaymentsTabState extends State<LeasePaymentsTab> {
                   return LoadMoreButton(onTap: _loadMore);
                 }
 
-                final payment = payments[index];
+                final payment = payments[paymentIndex];
 
                 return PaymentCard(
                   payment: payment,

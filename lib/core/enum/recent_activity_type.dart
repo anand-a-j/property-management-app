@@ -20,6 +20,15 @@ enum RecentActivityType {
   @JsonValue('lease_expiring')
   leaseExpiring,
 
+  @JsonValue('renewal_overdue')
+  renewalOverdue,
+
+  @JsonValue('renewal_action')
+  renewalAction,
+
+  @JsonValue('move_out_pending')
+  moveOutPending,
+
   @JsonValue('lease_cheque_reminder')
   leaseChequeReminder,
 
@@ -47,6 +56,15 @@ extension RecentActivityTypeX on RecentActivityType {
 
       case RecentActivityType.leaseExpiring:
         return 'Lease Expiring';
+
+      case RecentActivityType.renewalOverdue:
+        return 'Renewal Overdue';
+
+      case RecentActivityType.renewalAction:
+        return 'Lease Renewal';
+
+      case RecentActivityType.moveOutPending:
+        return 'Move-Out';
 
       case RecentActivityType.leaseChequeReminder:
         return 'Cheque Reminder';
@@ -76,6 +94,15 @@ extension RecentActivityTypeX on RecentActivityType {
       case RecentActivityType.leaseExpiring:
         return Icons.event_note_outlined;
 
+      case RecentActivityType.renewalOverdue:
+        return Icons.warning_amber_rounded;
+
+      case RecentActivityType.renewalAction:
+        return Icons.autorenew_rounded;
+
+      case RecentActivityType.moveOutPending:
+        return Icons.exit_to_app_rounded;
+
       case RecentActivityType.leaseChequeReminder:
         return Icons.receipt_long_outlined;
 
@@ -87,15 +114,18 @@ extension RecentActivityTypeX on RecentActivityType {
   Color get backgroundColor {
     switch (this) {
       case RecentActivityType.paymentOverdue:
+      case RecentActivityType.renewalOverdue:
         return const Color(0xFFFFEEEE);
 
       case RecentActivityType.paymentDue:
         return const Color(0xFFFFF5E8);
 
       case RecentActivityType.maintenancePending:
+      case RecentActivityType.moveOutPending:
         return const Color(0xFFFFF3E5);
 
       case RecentActivityType.maintenanceUpdate:
+      case RecentActivityType.renewalAction:
         return const Color(0xFFEAF4FF);
 
       case RecentActivityType.visitorPending:
@@ -115,15 +145,16 @@ extension RecentActivityTypeX on RecentActivityType {
   Color get color {
     switch (this) {
       case RecentActivityType.paymentOverdue:
+      case RecentActivityType.renewalOverdue:
         return const Color(0xFFC94B4B);
 
       case RecentActivityType.paymentDue:
-        return const Color(0xFFC47B24);
-
       case RecentActivityType.maintenancePending:
+      case RecentActivityType.moveOutPending:
         return const Color(0xFFC47B24);
 
       case RecentActivityType.maintenanceUpdate:
+      case RecentActivityType.renewalAction:
         return const Color(0xFF4384C2);
 
       case RecentActivityType.visitorPending:
@@ -156,6 +187,12 @@ extension RecentActivityTypeParser on String? {
         return RecentActivityType.visitorPending;
       case 'lease_expiring':
         return RecentActivityType.leaseExpiring;
+      case 'renewal_overdue':
+        return RecentActivityType.renewalOverdue;
+      case 'renewal_action':
+        return RecentActivityType.renewalAction;
+      case 'move_out_pending':
+        return RecentActivityType.moveOutPending;
       case 'lease_cheque_reminder':
         return RecentActivityType.leaseChequeReminder;
       default:

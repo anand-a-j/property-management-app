@@ -27,6 +27,8 @@ class RouterPath {
   static const String leaseList = "/lease-list";
   static const String addLease = "/add-lease";
   static const String leaseDetails = "/lease-details";
+  static const String leaseRenewal = "/lease-renewal";
+  static const String leaseMoveOut = "/lease-move-out";
 
   static const String addPayment = "/add-payment";
 
@@ -45,6 +47,10 @@ class RouterPath {
   // Resident
   static const String residentHome = "/resident-home";
   static const String residentLeaseDetails = "/resident-lease-details";
+  static const String tenantOnboarding = "/tenant-onboarding";
+  static const String waitingApproval = "/waiting-approval";
+  static const String moveInDetails = "/move-in-details";
+  static const String tenantRenewal = "/tenant-renewal";
 
   // Security
   static const String securityHome = "/security-home";

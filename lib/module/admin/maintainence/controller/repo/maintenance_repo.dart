@@ -30,6 +30,7 @@ class MaintenanceRepo {
   Future<DataResponse<List<MaintenanceRequest>>> getMaintenanceList({
     required String orgId,
     String? unitId,
+    String? createdBy,
     int page = 1,
     int limit = 10,
   }) async {
@@ -42,8 +43,12 @@ class MaintenanceRepo {
           .select()
           .eq('org_id', orgId);
 
-      if (unitId != null) {
+      if (unitId != null && unitId.isNotEmpty) {
         query = query.eq('unit_id', unitId);
+      }
+
+      if (createdBy != null && createdBy.isNotEmpty) {
+        query = query.eq('created_by', createdBy);
       }
 
       final data = await query

@@ -52,16 +52,22 @@ class LeaseRepo {
     }
   }
 
-  // ASSIGN LEASE TO UNIT
-
+  // ASSIGN LEASE TO UNIT & INVITE TENANT
+  // Transitions lease: draft -> awaiting_move_in, creates move_in (not_started),
+  // and triggers non-blocking invitation email Edge Function.
   Future<DataResponse<bool>> assignLeaseToUnit({
     required String leaseId,
     required String unitId,
   }) async {
     try {
-      await _client.rpc(
+      final movementId = await _client.rpc(
         'assign_lease_to_unit',
         params: {'p_lease_id': leaseId, 'p_unit_id': unitId},
+      );
+
+      await _sendTenantInvitationEmail(
+        leaseId: leaseId,
+        movementId: movementId?.toString(),
       );
 
       return DataResponse(data: true);
@@ -72,30 +78,35 @@ class LeaseRepo {
     }
   }
 
-  // Remove later
-  // Future<DataResponse<bool>> assignLeaseToUnit({
-  //   required String leaseId,
-  //   required String unitId,
-  // }) async {
-  //   try {
-  //     await _client
-  //         .from('leases')
-  //         .update({
-  //           'unit_id': unitId,
-  //           'status': 'active',
-  //           'updated_at': DateTime.now().toUtc().toIso8601String(),
-  //         })
-  //         .eq('id', leaseId);
+  Future<void> _sendTenantInvitationEmail({
+    required String leaseId,
+    String? movementId,
+  }) async {
+    try {
+      final res = await _client.functions.invoke(
+        'send-tenant-email',
+        body: {
+          'type': 'invitation',
+          'lease_id': leaseId,
+          if (movementId != null && movementId.isNotEmpty)
+            'movement_id': movementId,
+        },
+      );
 
-  //     return DataResponse(data: true);
-  //   } catch (e, stack) {
-  //     return DataResponse(
-  //       error: errorlog("LeaseRepo.assignLeaseToUnit", e, stack),
-  //     );
-  //   }
-  // }
+      if (res.status < 200 || res.status >= 300) {
+        log(
+          'LeaseRepo._sendTenantInvitationEmail non-2xx '
+          '(${res.status}): ${res.data}',
+        );
+      }
+    } catch (e, stack) {
+      // Non-blocking: lease assignment already succeeded in DB.
+      log('LeaseRepo._sendTenantInvitationEmail skipped/failed: $e',
+          stackTrace: stack);
+    }
+  }
 
-  // GET ACTIVE LEASE
+  // GET CURRENT UNIT LEASE (active or awaiting_move_in)
   Future<DataResponse<Lease?>> getActiveLease({
     required String orgId,
     required String unitId,
@@ -115,11 +126,13 @@ class LeaseRepo {
         ''')
           .eq('org_id', orgId)
           .eq('unit_id', unitId)
-          .eq('status', 'active')
+          .inFilter('status', ['active', 'awaiting_move_in'])
           .isFilter('deleted_at', null)
+          .order('created_at', ascending: false)
+          .limit(1)
           .maybeSingle();
 
-      log("active lease : ${data} unit : ${unitId}");
+      log("active/awaiting lease : $data unit : $unitId");
 
       if (data == null) {
         return DataResponse(data: null);
@@ -130,6 +143,31 @@ class LeaseRepo {
       return DataResponse(
         error: errorlog("LeaseRepo.getActiveLease", e, stack),
       );
+    }
+  }
+
+  // GET LEASE BY ID
+  Future<DataResponse<Lease>> getLeaseById({required String leaseId}) async {
+    try {
+      final data = await _client
+          .from('leases')
+          .select('''
+          *,
+          resident:profiles!leases_resident_id_fkey(
+            id,
+            name,
+            email,
+            phone,
+            role
+          )
+        ''')
+          .eq('id', leaseId)
+          .isFilter('deleted_at', null)
+          .single();
+
+      return DataResponse(data: Lease.fromJson(data));
+    } catch (e, stack) {
+      return DataResponse(error: errorlog("LeaseRepo.getLeaseById", e, stack));
     }
   }
 

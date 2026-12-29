@@ -5,6 +5,7 @@ import '../../../../../../core/core.dart';
 import '../../../../../../core/enum/lease_status.dart';
 import '../../../../../../core/enum/payment_frequency.dart';
 import '../../../../../../core/widgets/status_tag.dart';
+import '../../../../../doc_management/view/document_viewer_screen.dart';
 import '../../../model/lease.dart';
 
 class LeaseCard extends StatelessWidget {
@@ -89,6 +90,49 @@ class LeaseCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
+
+            if (lease.leaseUrl != null && lease.leaseUrl!.isNotEmpty) ...[
+              const SizedBox(height: 5),
+
+              Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            DocumentViewerScreen(path: lease.leaseUrl!),
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 5,
+                      children: [
+                        Icon(
+                          Icons.description_outlined,
+                          size: 18,
+                          color: context.primary,
+                        ),
+                        Text(
+                          'View Lease Document',
+                          style: context.bodyMedium?.copyWith(
+                            color: context.primary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
